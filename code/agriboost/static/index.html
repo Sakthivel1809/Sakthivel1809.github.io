@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriBoost — Smart Fertilizer Recommendations</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>AgriBoost</h1>
+  <p>Empowering farmers through smart fertilizer recommendations — crop, soil and area based.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Fertilizer calculator</h2>
+    <form id="rec-form">
+      <label>Crop <select id="crop"></select></label>
+      <label>Area (acres) <input type="number" id="area" min="0.1" step="0.1" value="1"></label>
+      <label>Soil type
+        <select id="soil_type">
+          <option value="loam">Loam</option>
+          <option value="clay">Clay</option>
+          <option value="sandy">Sandy</option>
+          <option value="red">Red soil</option>
+          <option value="black">Black soil</option>
+        </select>
+      </label>
+      <label>Soil nitrogen (soil test)
+        <select id="soil_n"><option>low</option><option selected>medium</option><option>high</option></select>
+      </label>
+      <label>Soil phosphorus (soil test)
+        <select id="soil_p"><option>low</option><option selected>medium</option><option>high</option></select>
+      </label>
+      <label>Soil potash (soil test)
+        <select id="soil_k"><option>low</option><option selected>medium</option><option>high</option></select>
+      </label>
+      <button type="submit">Get recommendation</button>
+    </form>
+    <div id="result"></div>
+  </section>
+</main>
+
+<footer>Demo values — confirm with your soil health card and local agriculture office.</footer>
+<script src="app.js"></script>
+</body>
+</html>

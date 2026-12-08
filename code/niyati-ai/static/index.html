@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIYATI AI — Beneficiary Scheme Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>NIYATI AI</h1>
+  <p>Find government schemes you may be eligible for — with reasons and official sources.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Check my eligibility</h2>
+    <form id="profile-form">
+      <label>Age <input type="number" id="age" min="0" max="120" value="21" required></label>
+      <label>Annual family income (₹) <input type="number" id="income" min="0" step="1000" value="180000" required></label>
+      <label>Occupation
+        <select id="occupation">
+          <option value="student">Student</option>
+          <option value="farmer">Farmer</option>
+          <option value="self_employed">Self-employed</option>
+          <option value="business">Business owner</option>
+          <option value="employed">Employed</option>
+          <option value="unemployed">Unemployed</option>
+        </select>
+      </label>
+      <label>Gender
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="has_land"> Family owns agricultural land</label>
+      <label class="check"><input type="checkbox" id="rural"> Rural household</label>
+      <label class="check"><input type="checkbox" id="girl_child_under_10"> Girl child below 10 in family</label>
+      <button type="submit">Find schemes</button>
+    </form>
+    <div id="matches"></div>
+  </section>
+
+  <section class="card">
+    <h2>Ask about a scheme</h2>
+    <form id="ask-form">
+      <input type="text" id="question" placeholder="e.g. scholarship for students? / pension after 60?">
+      <button type="submit">Ask</button>
+    </form>
+    <div id="answer"></div>
+  </section>
+</main>
+
+<footer>
+  Demo dataset — always verify eligibility on the official scheme portal before applying.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

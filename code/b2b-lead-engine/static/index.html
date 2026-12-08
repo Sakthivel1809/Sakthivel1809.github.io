@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Lead Intelligence Engine</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>B2B Lead Intelligence Engine</h1>
+  <p>Prospect signals → intent, pain points, urgency → hyper-personalized outreach.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Analyse a lead</h2>
+    <form id="lead-form">
+      <label>Prospect name <input id="name" value="Priya Nair"></label>
+      <label>Company <input id="company" value="FreshKart Logistics"></label>
+      <label>Public signals (posts, news, earnings-call notes)
+        <textarea id="signals" rows="4" style="padding:0.55rem 0.7rem;border-radius:8px;border:1px solid #2b3d5f;background:#0b1220;color:#e6edf7;">Posted about warehouse delays and rising delivery costs. Company announced expansion to 3 new cities this quarter. Hiring 40 warehouse staff urgently.</textarea>
+      </label>
+      <button type="submit">Analyse + draft outreach</button>
+    </form>
+    <div id="result"></div>
+  </section>
+  <section class="card">
+    <h2>Sample leads</h2>
+    <div id="samples"></div>
+    <p class="docs" id="evaluation"></p>
+  </section>
+</main>
+
+<footer>Demo pipeline on sample data — see README for honest scope vs the original design.</footer>
+<script src="app.js"></script>
+</body>
+</html>
