@@ -19,6 +19,7 @@
         --amber:#fbbf24; --amber-dim:rgba(251,191,36,.13);
         --rose:#fb7185;
         --radius:16px;
+        --accent:var(--sky); --accent-dim:var(--sky-dim);
       }
       *{box-sizing:border-box;}
       html{scroll-behavior:smooth;}
@@ -28,62 +29,104 @@
         font-size:16px; line-height:1.55;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
       }
-      .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;}
+      .wrap{max-width:760px;margin:0 auto;padding:0 16px 48px;}
+      a{color:var(--sky);}
+      :focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
 
-      /* ---------- header ---------- */
-      .who{margin:0 0 6px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--sky);text-transform:uppercase;}
-      h1{margin:0 0 10px;font-size:1.72rem;line-height:1.18;font-weight:800;letter-spacing:-.01em;}
-      .sub{margin:0;color:var(--muted);font-size:.98rem;max-width:56ch;}
-      .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+      /* ---------- top navigation ---------- */
+      .topnav{position:sticky;top:0;z-index:40;background:rgba(8,18,38,.94);backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line-soft);}
+      .topnav-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+      .brand{font-weight:800;font-size:.95rem;color:var(--text);text-decoration:none;white-space:nowrap;margin-right:auto;}
+      .brand span{color:var(--sky);}
+      .navlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+      .navlinks a{min-height:40px;display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;
+        border:1px solid transparent;color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:700;}
+      .navlinks a:hover{border-color:var(--line);color:var(--text);}
+      .navlinks a[aria-current="page"]{color:#06121f;}
+      .navlinks a[data-route="home"][aria-current="page"]{background:var(--text);}
+      .navlinks a[data-route="niyati"][aria-current="page"]{background:var(--sky);}
+      .navlinks a[data-route="agri"][aria-current="page"]{background:var(--green);}
+      .navlinks a[data-route="b2b"][aria-current="page"]{background:var(--amber);}
+
+      /* ---------- pages / routing ---------- */
+      .page{display:none;}
+      .page.active{display:block;}
+      .page[data-accent="sky"]{--accent:var(--sky);--accent-dim:var(--sky-dim);}
+      .page[data-accent="green"]{--accent:var(--green);--accent-dim:var(--green-dim);}
+      .page[data-accent="amber"]{--accent:var(--amber);--accent-dim:var(--amber-dim);}
+
+      /* ---------- hero ---------- */
+      .hero{padding:30px 0 6px;}
+      .who{margin:0 0 8px;font-size:.8rem;font-weight:700;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;}
+      h1{margin:0 0 12px;font-size:1.85rem;line-height:1.16;font-weight:800;letter-spacing:-.01em;}
+      .sub{margin:0;color:var(--muted);font-size:1rem;max-width:58ch;}
+      .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+      .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:none;border-radius:12px;cursor:pointer;
+        font:inherit;font-weight:800;font-size:1rem;color:#06121f;padding:12px 18px;text-decoration:none;}
+      .btn-block{display:flex;width:100%;}
+      .btn-accent{background:var(--accent);}
+      .btn-sky{background:var(--sky);} .btn-green{background:var(--green);} .btn-amber{background:var(--amber);}
+      .btn:active{transform:translateY(1px);}
+      .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:700;}
+      .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
       .stat{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:999px;
         padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--muted);}
       .stat b{color:var(--text);font-weight:800;}
 
-      /* ---------- tabs ---------- */
-      .tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
-        margin:22px -16px 0;padding:10px 16px;background:rgba(8,18,38,.92);backdrop-filter:blur(8px);
-        border-bottom:1px solid var(--line-soft);}
-      .tab{min-height:52px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);
-        border-radius:12px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;}
-      .tab small{font-size:.68rem;font-weight:600;color:var(--faint);letter-spacing:.02em;}
-      .tab[aria-selected="true"]{color:#06121f;border-color:transparent;}
-      .tab[data-tab="niyati"][aria-selected="true"]{background:var(--sky);}
-      .tab[data-tab="agri"][aria-selected="true"]{background:var(--green);}
-      .tab[data-tab="b2b"][aria-selected="true"]{background:var(--amber);}
-      .tab[aria-selected="true"] small{color:rgba(6,18,31,.65);}
+      /* ---------- sections ---------- */
+      section.block{margin-top:38px;}
+      .sec-head h2{margin:0 0 6px;font-size:1.38rem;font-weight:800;line-height:1.22;}
+      .sec-head p{margin:0;color:var(--muted);font-size:.95rem;max-width:60ch;}
+      .subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+      .subnav button{min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+        background:var(--card-2);color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;}
+      .subnav button:hover{color:var(--text);border-color:var(--accent);}
 
-      /* ---------- panels & cards ---------- */
-      .panel{display:none;padding-top:22px;}
-      .panel.active{display:block;}
-      .proj-head h2{margin:0 0 4px;font-size:1.42rem;font-weight:800;line-height:1.2;}
-      .proj-head p{margin:0;color:var(--muted);font-size:.95rem;}
-      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-      .tag{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
       .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
         padding:18px 16px;margin-top:18px;}
       .card h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;}
       .card .hint{margin:0 0 14px;color:var(--faint);font-size:.85rem;}
 
+      .feat-grid{display:grid;gap:12px;margin-top:16px;}
+      .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+      .feat h3{margin:0 0 5px;font-size:1rem;font-weight:800;}
+      .feat p{margin:0;color:var(--muted);font-size:.92rem;}
+      .steps{display:grid;gap:12px;margin-top:16px;counter-reset:step;}
+      .step{background:var(--card-2);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;display:flex;gap:14px;}
+      .step .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-dim);color:var(--accent);
+        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.02rem;}
+      .step h3{margin:2px 0 4px;font-size:1rem;font-weight:800;}
+      .step p{margin:0;color:var(--muted);font-size:.92rem;}
+      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+      .tag{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+
+      /* ---------- hub project cards ---------- */
+      .proj-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-top:16px;}
+      .proj-card .pc-cat{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+        padding:4px 9px;border-radius:999px;margin-bottom:10px;}
+      .proj-card h3{margin:0 0 6px;font-size:1.28rem;font-weight:800;line-height:1.25;}
+      .proj-card p{margin:0;color:var(--muted);font-size:.94rem;}
+      .proj-card ul{margin:12px 0 16px;padding-left:18px;color:var(--muted);font-size:.9rem;}
+      .proj-card li{margin:3px 0;}
+      .pc-sky{background:var(--sky-dim);color:var(--sky);}
+      .pc-green{background:var(--green-dim);color:var(--green);}
+      .pc-amber{background:var(--amber-dim);color:var(--amber);}
+
       /* ---------- forms ---------- */
       label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:12px;}
-      input[type="number"],input[type="text"],select,textarea{
+      input[type="number"],input[type="text"],input[type="search"],select,textarea{
         display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 12px;
         background:#0a1730;border:1px solid var(--line);border-radius:12px;color:var(--text);
         font:inherit;font-size:16px;font-weight:600;}
       textarea{min-height:110px;resize:vertical;line-height:1.5;font-weight:500;}
-      input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:transparent;}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;}
       .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
       .checks{display:grid;gap:8px;margin:2px 0 14px;}
       .check{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:10px 12px;
         background:#0a1730;border:1px solid var(--line-soft);border-radius:12px;color:var(--text);
         font-size:.92rem;font-weight:600;cursor:pointer;}
       .check input{width:22px;height:22px;flex:none;accent-color:var(--sky);margin:0;}
-      .btn{display:block;width:100%;min-height:52px;border:none;border-radius:12px;cursor:pointer;
-        font:inherit;font-weight:800;font-size:1rem;color:#06121f;padding:12px 16px;}
-      .btn-sky{background:var(--sky);} .btn-green{background:var(--green);} .btn-amber{background:var(--amber);}
-      .btn:active{transform:translateY(1px);}
-      .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:700;}
       .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
       .examples button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
         background:var(--card-2);color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;}
@@ -108,6 +151,14 @@
       .scheme a:hover{text-decoration:underline;}
       .count-line{font-weight:800;font-size:.95rem;margin:2px 0 0;}
       .count-line span{color:var(--muted);font-weight:600;}
+
+      /* ---------- directory / library grids ---------- */
+      .dir-tools{margin-top:16px;}
+      .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+      .filter-row button{min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+        background:var(--card-2);color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;}
+      .filter-row button[aria-pressed="true"]{background:var(--accent-dim);color:var(--accent);border-color:var(--accent);}
+      .dir-grid{display:grid;gap:12px;margin-top:16px;}
 
       table.plan{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:.93rem;}
       table.plan th,table.plan td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line-soft);}
@@ -138,12 +189,39 @@
       .samples button span{display:block;color:var(--faint);font-size:.78rem;font-weight:600;margin-top:1px;}
       .samples button[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-dim);}
 
-      .note{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);
-        color:var(--faint);font-size:.78rem;line-height:1.55;}
-      footer{margin-top:34px;color:var(--faint);font-size:.8rem;text-align:center;line-height:1.6;}
+      /* ---------- FAQ / roadmap / notes ---------- */
+      details.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;padding:0 16px;}
+      details.faq summary{cursor:pointer;font-weight:800;font-size:.98rem;padding:15px 0;list-style:none;min-height:48px;}
+      details.faq summary::-webkit-details-marker{display:none;}
+      details.faq summary::after{content:"+";float:right;color:var(--accent);font-weight:800;}
+      details.faq[open ] summary::after{content:"–";}
+      details.faq p{margin:0 0 15px;color:var(--muted);font-size:.93rem;}
+      .roadmap{margin:14px 0 0;padding-left:20px;color:var(--muted);font-size:.94rem;}
+      .roadmap li{margin:6px 0;}
+      .roadmap b{color:var(--text);}
+      .note{margin-top:16px;padding:14px 16px;background:var(--card-2);border:1px dashed var(--line);
+        border-radius:var(--radius);color:var(--muted);font-size:.86rem;line-height:1.6;}
+      .note b{color:var(--text);}
+
+      /* ---------- footers ---------- */
+      footer.site{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);
+        color:var(--faint);font-size:.84rem;line-height:1.7;}
+      footer.site .flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;}
+      footer.site a{color:var(--muted);font-weight:700;text-decoration:none;padding:4px 0;display:inline-block;}
+      footer.site a:hover{color:var(--text);text-decoration:underline;}
+      .big-score{font-size:2rem;font-weight:800;line-height:1.1;}
+      .big-score span{color:var(--muted);font-size:1rem;font-weight:700;}
+
       @media (min-width:560px){
-        h1{font-size:2rem;}
+        h1{font-size:2.15rem;}
         .checks{grid-template-columns:1fr 1fr 1fr;}
+        .feat-grid{grid-template-columns:1fr 1fr;}
+        .dir-grid{grid-template-columns:1fr 1fr;}
+      }
+      @media (max-width:480px){
+        .brand{display:none;}
+        .navlinks{width:100%;justify-content:space-between;}
+        .navlinks a{flex:1;justify-content:center;padding:7px 4px;font-size:.78rem;}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto;}
@@ -152,197 +230,652 @@
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <p class="who">Sakthivel K · B.Tech AI &amp; Data Science</p>
-        <h1>Three projects, running live</h1>
-        <p class="sub">These are working demos of my three portfolio projects, rebuilt as MVPs. The real project logic runs entirely inside this page — no server, nothing to install. Pick a project below and try it.</p>
-        <div class="stats">
-          <span class="stat"><b>3</b> live demos</span>
-          <span class="stat"><b>8</b> welfare schemes</span>
-          <span class="stat"><b>6</b> crops</span>
-          <span class="stat"><b>4</b> sample leads</span>
+    <nav class="topnav" aria-label="Project websites">
+      <div class="topnav-in">
+        <a class="brand" href="#/" data-route="home">Sakthivel K <span>· Projects</span></a>
+        <div class="navlinks">
+          <a href="#/" data-route="home">Home</a>
+          <a href="#/niyati" data-route="niyati">NIYATI AI</a>
+          <a href="#/agri" data-route="agri">AgriBoost</a>
+          <a href="#/b2b" data-route="b2b">B2B Engine</a>
         </div>
-      </header>
+      </div>
+    </nav>
+    <div class="wrap">
 
-      <nav class="tabs" role="tablist" aria-label="Choose a project demo">
-        <button class="tab" role="tab" id="tab-niyati" data-tab="niyati" aria-selected="true" aria-controls="panel-niyati">NIYATI AI<small>Scheme finder</small></button>
-        <button class="tab" role="tab" id="tab-agri" data-tab="agri" aria-selected="false" aria-controls="panel-agri">AgriBoost<small>Fertilizer calc</small></button>
-        <button class="tab" role="tab" id="tab-b2b" data-tab="b2b" aria-selected="false" aria-controls="panel-b2b">B2B Engine<small>Lead intelligence</small></button>
-      </nav>
+      <!-- ================= HUB ================= -->
+      <main class="page" id="page-home" data-accent="sky">
+        <header class="hero">
+          <p class="who">Sakthivel K · Final-year B.Tech, AI &amp; Data Science</p>
+          <h1>Three projects. Three complete websites.</h1>
+          <p class="sub">I'm Sakthivel K, a final-year B.Tech student in Artificial Intelligence &amp; Data Science at Dhanalakshmi Srinivasan College of Engineering, Coimbatore (CGPA 8.1). Each project below is a full website of its own — the problem, how it works, and the real working demo running live in the browser. No server, nothing to install.</p>
+          <div class="hero-actions">
+            <a class="btn btn-sky" href="#/niyati">Start with NIYATI AI</a>
+            <a class="btn btn-ghost" href="https://sakthivel1809.github.io/" target="_blank" rel="noopener">My portfolio ↗</a>
+          </div>
+          <div class="stats">
+            <span class="stat"><b>3</b> project websites</span>
+            <span class="stat"><b>3</b> live working demos</span>
+            <span class="stat"><b>2</b> internships</span>
+            <span class="stat"><b>3rd place</b> ONEST Hackathon</span>
+          </div>
+        </header>
 
-      <!-- ================= NIYATI AI ================= -->
-      <section class="panel active" id="panel-niyati" role="tabpanel" aria-labelledby="tab-niyati">
-        <div class="proj-head">
-          <h2>NIYATI AI — Beneficiary Scheme Assistant</h2>
-          <p>Find government schemes you may be eligible for — every match explains <b>why</b>, lists the documents needed, and links to the official portal.</p>
+        <section class="block" aria-label="Project websites">
+          <div class="sec-head">
+            <h2>The projects</h2>
+            <p>Open any project to visit its own website — features, how it works, live demo, FAQ and roadmap.</p>
+          </div>
+
+          <article class="proj-card">
+            <span class="pc-cat pc-sky">AI · Public services</span>
+            <h3>NIYATI AI — Beneficiary Scheme Assistant</h3>
+            <p>Helps citizens find the government welfare schemes they actually qualify for. A rule-based eligibility engine matches a profile against schemes and explains every match; a TF-IDF question-answerer answers from the scheme dataset with official sources.</p>
+            <ul>
+              <li>Live eligibility checker with reasons, documents &amp; official links</li>
+              <li>Searchable directory of all 8 schemes</li>
+              <li>Cited Q&amp;A with Tamil / English detection</li>
+            </ul>
+            <a class="btn btn-sky btn-block" href="#/niyati">Open the NIYATI AI website</a>
+          </article>
+
+          <article class="proj-card">
+            <span class="pc-cat pc-green">AI · Agriculture</span>
+            <h3>AgriBoost — Smart Fertilizer Recommendations</h3>
+            <p>Turns a crop, soil-test levels and farm area into a practical fertilizer plan: exact nutrient needs converted into urea / DAP / MOP bags, a stage-wise application schedule, and crop guides in English and Tamil.</p>
+            <ul>
+              <li>Live fertilizer calculator with soil-test adjusted dosing</li>
+              <li>Guide library for all 6 crops — English + தமிழ்</li>
+              <li>Warnings for excess nitrogen and sandy soil</li>
+            </ul>
+            <a class="btn btn-green btn-block" href="#/agri">Open the AgriBoost website</a>
+          </article>
+
+          <article class="proj-card">
+            <span class="pc-cat pc-amber">AI · B2B sales intelligence</span>
+            <h3>B2B Lead Intelligence Engine</h3>
+            <p>Reads public prospect signals — posts, news, hiring, earnings notes — and detects buying intent, extracts pain points, scores urgency, then drafts a personalised outreach message where every hook traces back to a detected signal.</p>
+            <ul>
+              <li>Live analyser: intents with evidence, pain points, urgency score</li>
+              <li>Personalised outreach draft with one-tap copy</li>
+              <li>Transparent evaluation: 11/12 on the labeled demo set</li>
+            </ul>
+            <a class="btn btn-amber btn-block" href="#/b2b">Open the B2B Engine website</a>
+          </article>
+        </section>
+
+        <section class="block" aria-label="About Sakthivel">
+          <div class="sec-head">
+            <h2>About me</h2>
+            <p>Final-year B.Tech in AI &amp; Data Science (2023–2027), preparing for Software Developer / Associate Software Engineer roles, with AI/ML as my direction. Skills: Python, Java, SQL, machine learning and data analytics — plus hands-on work with LLMs and RAG in these projects.</p>
+          </div>
+          <div class="feat-grid">
+            <div class="feat">
+              <h3>Experience</h3>
+              <p>Data Science Research Intern at Robomatic / CADD Technologies (Jul–Aug 2025) — predictive analytics, EDA and ML model evaluation. Java Full Stack Intern at Rakshanth Technologies (Aug–Sep 2025).</p>
+            </div>
+            <div class="feat">
+              <h3>Recognition</h3>
+              <p>Third place at the ONEST Hackathon, and a paper presented at NCEAIMLCP'25. The original B2B Engine experiment recorded an 11.7% reply rate — 5.8× the baseline.</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/sakthivel1809" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/Sakthivel1809" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-ghost" href="https://sakthivel1809.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+          </div>
+        </section>
+
+        <footer class="site">
+          <b style="color:var(--text);">Sakthivel K</b> · Cuddalore, Tamil Nadu · B.Tech AI &amp; Data Science, DSCE Coimbatore
+          <div class="flinks">
+            <a href="#/niyati">NIYATI AI</a>
+            <a href="#/agri">AgriBoost</a>
+            <a href="#/b2b">B2B Engine</a>
+            <a href="https://www.linkedin.com/in/sakthivel1809" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Sakthivel1809" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://sakthivel1809.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+          </div>
+          All three demos run entirely in your browser — the same logic as the Python originals, ported to JavaScript.
+        </footer>
+      </main>
+
+      <!-- ================= NIYATI AI WEBSITE ================= -->
+      <main class="page" id="page-niyati" data-accent="sky">
+        <header class="hero">
+          <p class="who">NIYATI AI</p>
+          <h1>Find the government schemes you actually qualify for</h1>
+          <p class="sub">Millions of citizens miss welfare benefits simply because they don't know a scheme exists — or can't tell whether they're eligible. NIYATI AI matches your profile against government schemes, explains <b>why</b> each one matches, lists the documents you need, and links straight to the official portal.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-sky" data-scroll="n-checker">Check my eligibility</button>
+            <button type="button" class="btn btn-ghost" data-scroll="n-directory">Browse all schemes</button>
+          </div>
+          <div class="stats">
+            <span class="stat"><b>8</b> schemes in the directory</span>
+            <span class="stat"><b>Every match</b> explained</span>
+            <span class="stat"><b>EN / தமிழ்</b> question detection</span>
+          </div>
+          <nav class="subnav" aria-label="On this page">
+            <button type="button" data-scroll="n-problem">The problem</button>
+            <button type="button" data-scroll="n-features">Features</button>
+            <button type="button" data-scroll="n-how">How it works</button>
+            <button type="button" data-scroll="n-checker">Eligibility checker</button>
+            <button type="button" data-scroll="n-directory">Scheme directory</button>
+            <button type="button" data-scroll="n-ask">Ask a question</button>
+            <button type="button" data-scroll="n-faq">FAQ</button>
+            <button type="button" data-scroll="n-roadmap">Roadmap</button>
+          </nav>
+        </header>
+
+        <section class="block" id="n-problem">
+          <div class="sec-head">
+            <h2>The problem</h2>
+            <p>India runs hundreds of welfare schemes — scholarships, pensions, housing, health cover, farm support. But the information is scattered across portals, written in official language, and eligibility rules are buried in PDFs. The people who need these schemes most are the least likely to find them. The result: benefits go unclaimed while eligible families struggle.</p>
+          </div>
+        </section>
+
+        <section class="block" id="n-features">
+          <div class="sec-head">
+            <h2>Features</h2>
+          </div>
+          <div class="feat-grid">
+            <div class="feat">
+              <h3>Eligibility engine with reasons</h3>
+              <p>A transparent rule engine checks age, income, occupation, gender, land, rural status and family details — and shows exactly which rules you matched. No black box.</p>
+            </div>
+            <div class="feat">
+              <h3>Cited answers, not guesses</h3>
+              <p>Questions are answered only from the scheme dataset using TF-IDF retrieval, with the official source linked. If nothing matches, it says so instead of inventing an answer.</p>
+            </div>
+            <div class="feat">
+              <h3>Tamil / English detection</h3>
+              <p>Type a question in Tamil or English — the assistant detects the language automatically, a step toward the multilingual voice assistant in the original design.</p>
+            </div>
+            <div class="feat">
+              <h3>Documents checklist</h3>
+              <p>Every match lists the documents you'll need before you apply, so a trip to the seva centre isn't wasted.</p>
+            </div>
+          </div>
           <div class="tags">
             <span class="tag">Rule-based eligibility engine</span>
             <span class="tag">TF-IDF cited Q&amp;A</span>
             <span class="tag">Tamil / English detection</span>
+            <span class="tag">Original design: Vosk + Coqui TTS voice assistant</span>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <h3>Check eligibility</h3>
-          <p class="hint">Fill a profile and tap Find schemes.</p>
-          <form id="niyati-form">
-            <div class="grid2">
-              <label>Age
-                <input type="number" id="n-age" min="0" max="120" value="21" required />
-              </label>
-              <label>Annual family income (₹)
-                <input type="number" id="n-income" min="0" step="1000" value="180000" required />
-              </label>
-            </div>
-            <div class="grid2">
-              <label>Occupation
-                <select id="n-occupation">
-                  <option value="student" selected>Student</option>
-                  <option value="farmer">Farmer</option>
-                  <option value="self_employed">Self-employed</option>
-                  <option value="business">Business owner</option>
-                  <option value="employed">Employed</option>
-                  <option value="unemployed">Unemployed</option>
-                </select>
-              </label>
-              <label>Gender
-                <select id="n-gender">
-                  <option value="male" selected>Male</option>
-                  <option value="female">Female</option>
-                </select>
-              </label>
-            </div>
-            <div class="checks">
-              <label class="check"><input type="checkbox" id="n-land" /> Family owns agricultural land</label>
-              <label class="check"><input type="checkbox" id="n-rural" /> Rural household</label>
-              <label class="check"><input type="checkbox" id="n-girl" /> Girl child below 10 in family</label>
-            </div>
-            <button type="submit" class="btn btn-sky">Find schemes</button>
-          </form>
-          <div class="results" id="n-matches" aria-live="polite"></div>
-        </div>
+        <section class="block" id="n-how">
+          <div class="sec-head">
+            <h2>How it works</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div>
+              <h3>Enter your profile</h3>
+              <p>Age, family income, occupation, and a few household details — nothing is uploaded anywhere; it all runs in this page.</p>
+            </div></div>
+            <div class="step"><div class="num">2</div><div>
+              <h3>The engine checks every scheme</h3>
+              <p>Each scheme's rules are tested against your profile. Schemes with any failed rule are dropped; the rest are ranked by how many rules matched.</p>
+            </div></div>
+            <div class="step"><div class="num">3</div><div>
+              <h3>Apply on the official portal</h3>
+              <p>Each result shows the benefit, why you match, the documents to carry, and a direct link to the official government portal to apply.</p>
+            </div></div>
+          </div>
+        </section>
 
-        <div class="card">
-          <h3>Ask about a scheme</h3>
-          <p class="hint">Answers come only from the scheme dataset, with official sources. If nothing matches, it says so honestly.</p>
-          <form id="niyati-ask-form">
-            <label>Your question
-              <input type="text" id="n-question" placeholder="e.g. scholarship for students?" autocomplete="off" />
+        <section class="block" id="n-checker">
+          <div class="sec-head">
+            <h2>Live eligibility checker</h2>
+            <p>This is the real engine, running in your browser right now.</p>
+          </div>
+          <div class="card">
+            <h3>Check eligibility</h3>
+            <p class="hint">Fill a profile and tap Find schemes.</p>
+            <form id="niyati-form">
+              <div class="grid2">
+                <label>Age
+                  <input type="number" id="n-age" min="0" max="120" value="21" required />
+                </label>
+                <label>Annual family income (₹)
+                  <input type="number" id="n-income" min="0" step="1000" value="180000" required />
+                </label>
+              </div>
+              <div class="grid2">
+                <label>Occupation
+                  <select id="n-occupation">
+                    <option value="student" selected>Student</option>
+                    <option value="farmer">Farmer</option>
+                    <option value="self_employed">Self-employed</option>
+                    <option value="business">Business owner</option>
+                    <option value="employed">Employed</option>
+                    <option value="unemployed">Unemployed</option>
+                  </select>
+                </label>
+                <label>Gender
+                  <select id="n-gender">
+                    <option value="male" selected>Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </label>
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="n-land" /> Family owns agricultural land</label>
+                <label class="check"><input type="checkbox" id="n-rural" /> Rural household</label>
+                <label class="check"><input type="checkbox" id="n-girl" /> Girl child below 10 in family</label>
+              </div>
+              <button type="submit" class="btn btn-sky btn-block">Find schemes</button>
+            </form>
+            <div class="results" id="n-matches" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="block" id="n-directory">
+          <div class="sec-head">
+            <h2>Scheme directory</h2>
+            <p>Every scheme in the dataset. Search by name or keyword, or filter by category.</p>
+          </div>
+          <div class="dir-tools">
+            <label style="margin:0;">Search schemes
+              <input type="search" id="n-dir-search" placeholder="e.g. pension, loan, farmer…" autocomplete="off" />
             </label>
-            <button type="submit" class="btn btn-ghost">Ask</button>
-          </form>
-          <div class="examples" aria-label="Example questions">
-            <button type="button" data-q="scholarship for students after class 10">Scholarship for students</button>
-            <button type="button" data-q="pension after 60">Pension after 60</button>
-            <button type="button" data-q="loan for small business">Loan for small business</button>
-            <button type="button" data-q="health cover for hospital treatment">Health cover</button>
-            <button type="button" data-q="money for farmers with land">Farmer income support</button>
+            <div class="filter-row" id="n-dir-filters" role="group" aria-label="Filter schemes by category"></div>
           </div>
-          <div class="results" id="n-answer" aria-live="polite"></div>
-        </div>
+          <div class="results" style="margin-top:14px;">
+            <p class="count-line" id="n-dir-count" aria-live="polite"></p>
+          </div>
+          <div class="dir-grid" id="n-dir-grid"></div>
+        </section>
 
-        <p class="note">Demo scope: small demo dataset of 8 schemes with simplified eligibility rules — always verify eligibility on the official scheme portal before applying. No real Aadhaar/KYC integration (that needs authorised government APIs). Voice features from the original design are roadmap items, not in this MVP.</p>
-      </section>
+        <section class="block" id="n-ask">
+          <div class="sec-head">
+            <h2>Ask about a scheme</h2>
+            <p>Answers come only from the scheme dataset, with official sources. If nothing matches, it says so honestly.</p>
+          </div>
+          <div class="card">
+            <form id="niyati-ask-form">
+              <label>Your question
+                <input type="text" id="n-question" placeholder="e.g. scholarship for students?" autocomplete="off" />
+              </label>
+              <button type="submit" class="btn btn-ghost btn-block">Ask</button>
+            </form>
+            <div class="examples" aria-label="Example questions">
+              <button type="button" data-q="scholarship for students after class 10">Scholarship for students</button>
+              <button type="button" data-q="pension after 60">Pension after 60</button>
+              <button type="button" data-q="loan for small business">Loan for small business</button>
+              <button type="button" data-q="health cover for hospital treatment">Health cover</button>
+              <button type="button" data-q="money for farmers with land">Farmer income support</button>
+            </div>
+            <div class="results" id="n-answer" aria-live="polite"></div>
+          </div>
+        </section>
 
-      <!-- ================= AGRIBOOST ================= -->
-      <section class="panel" id="panel-agri" role="tabpanel" aria-labelledby="tab-agri">
-        <div class="proj-head">
-          <h2>AgriBoost — Smart Fertilizer Recommendations</h2>
-          <p>Fertilizer guidance from crop, soil-test levels and area — converted into real urea / DAP / MOP bags, with a stage-wise schedule and Tamil + English guides.</p>
+        <section class="block" id="n-faq">
+          <div class="sec-head"><h2>FAQ</h2></div>
+          <details class="faq">
+            <summary>Is this the official way to apply for a scheme?</summary>
+            <p>No. NIYATI AI helps you discover schemes and understand eligibility. Applications always happen on the official government portal — every result links directly to it.</p>
+          </details>
+          <details class="faq">
+            <summary>How does the matching work?</summary>
+            <p>Each scheme has explicit rules (age range, income ceiling, occupation, land, rural status, family details). The engine tests your profile against every rule and only shows schemes where nothing fails — with the matched rules listed as the reason.</p>
+          </details>
+          <details class="faq">
+            <summary>Why did a scheme I expected not appear?</summary>
+            <p>Either one of its rules didn't match your profile, or it isn't in this demo dataset of 8 schemes. Check the full list on the myScheme portal linked in the Q&amp;A fallback.</p>
+          </details>
+          <details class="faq">
+            <summary>Is my profile data stored anywhere?</summary>
+            <p>No. The checker runs entirely in your browser. Nothing you enter is sent to a server or saved.</p>
+          </details>
+          <details class="faq">
+            <summary>Does it support Tamil?</summary>
+            <p>The Q&amp;A detects Tamil vs English input. The original project design adds a full multilingual voice assistant (Vosk speech recognition + Coqui TTS) — that's on the roadmap below.</p>
+          </details>
+        </section>
+
+        <section class="block" id="n-roadmap">
+          <div class="sec-head"><h2>Roadmap</h2></div>
+          <ul class="roadmap">
+            <li><b>Voice assistant</b> — speak your question in Tamil or English (Vosk + Coqui TTS, from the original design).</li>
+            <li><b>Bigger dataset</b> — expand from 8 demo schemes to state + central scheme catalogues with live updates.</li>
+            <li><b>Smarter answers</b> — move from TF-IDF retrieval to an LLM with retrieval (RAG) over official scheme documents, keeping citations mandatory.</li>
+            <li><b>Document pre-check</b> — verify a document list against a scheme's requirements before applying.</li>
+          </ul>
+          <div class="note"><b>Honest limitations:</b> this demo uses a small dataset of 8 schemes with simplified eligibility rules — always verify eligibility on the official scheme portal before applying. There is no real Aadhaar/KYC integration (that needs authorised government APIs). Voice features from the original design are roadmap items, not in this MVP.</div>
+        </section>
+
+        <footer class="site">
+          <b style="color:var(--text);">NIYATI AI</b> — a portfolio project by Sakthivel K
+          <div class="flinks">
+            <a href="#/">← All projects</a>
+            <a href="#/agri">AgriBoost →</a>
+            <a href="#/b2b">B2B Engine →</a>
+            <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myScheme portal ↗</a>
+            <a href="https://www.linkedin.com/in/sakthivel1809" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Sakthivel1809" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          Demo dataset only — verify eligibility on the official portal before applying.
+        </footer>
+      </main>
+
+      <!-- ================= AGRIBOOST WEBSITE ================= -->
+      <main class="page" id="page-agri" data-accent="green">
+        <header class="hero">
+          <p class="who">AgriBoost</p>
+          <h1>The right fertilizer, in the right amount, at the right stage</h1>
+          <p class="sub">Most fertilizer decisions on small farms are guesswork — too little starves the crop, too much burns money and soil. AgriBoost turns your crop, soil-test levels and farm area into a concrete plan: nutrient needs in kilograms, exact urea / DAP / MOP bags to buy, and a stage-wise schedule in English and Tamil.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-green" data-scroll="a-calc">Calculate my fertilizer</button>
+            <button type="button" class="btn btn-ghost" data-scroll="a-library">Browse crop guides</button>
+          </div>
+          <div class="stats">
+            <span class="stat"><b>6</b> crops covered</span>
+            <span class="stat"><b>Soil-test</b> adjusted dosing</span>
+            <span class="stat"><b>English + தமிழ்</b> guides</span>
+          </div>
+          <nav class="subnav" aria-label="On this page">
+            <button type="button" data-scroll="a-problem">The problem</button>
+            <button type="button" data-scroll="a-features">Features</button>
+            <button type="button" data-scroll="a-how">How it works</button>
+            <button type="button" data-scroll="a-calc">Calculator</button>
+            <button type="button" data-scroll="a-library">Crop guides</button>
+            <button type="button" data-scroll="a-faq">FAQ</button>
+            <button type="button" data-scroll="a-roadmap">Roadmap</button>
+          </nav>
+        </header>
+
+        <section class="block" id="a-problem">
+          <div class="sec-head">
+            <h2>The problem</h2>
+            <p>Fertilizer is one of the biggest costs in a season, and the easiest to get wrong. Farmers often apply a fixed habit dose — the same bags every year — regardless of what the soil already has. Excess urea is the most common mistake: it pushes leafy growth, invites pests, and quietly eats the season's profit. A soil test exists for many farms, but turning "N: low, P: medium, K: high" into bags and timings takes expertise most villages don't have on call.</p>
+          </div>
+        </section>
+
+        <section class="block" id="a-features">
+          <div class="sec-head"><h2>Features</h2></div>
+          <div class="feat-grid">
+            <div class="feat">
+              <h3>Soil-test adjusted dosing</h3>
+              <p>The base dose per acre is scaled by your soil-test levels: low nutrient → +25% dose, high nutrient → −40%. You stop paying for what the soil already has.</p>
+            </div>
+            <div class="feat">
+              <h3>Real bags, not just kilograms</h3>
+              <p>Nutrient needs are converted through actual fertilizer chemistry — DAP first for phosphorus (crediting its nitrogen), then urea for the remaining N, MOP for potash — and rounded into standard 45/50&nbsp;kg bags.</p>
+            </div>
+            <div class="feat">
+              <h3>Stage-wise schedule</h3>
+              <p>Nitrogen is split across the crop's growth stages (basal, tillering, panicle initiation…) because one heavy dose washes away. DAP and MOP go fully as basal.</p>
+            </div>
+            <div class="feat">
+              <h3>Warnings that save money</h3>
+              <p>High soil nitrogen triggers an excess-urea warning; sandy soil triggers a split-dose warning. Guides are written in English and Tamil for the farmers who'll actually use them.</p>
+            </div>
+          </div>
           <div class="tags">
             <span class="tag">Soil-test adjusted dosing</span>
             <span class="tag">Bag calculator</span>
             <span class="tag">Split schedule</span>
             <span class="tag">English + தமிழ்</span>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <h3>Fertilizer calculator</h3>
-          <p class="hint">Low soil nutrient → higher dose · High soil nutrient → reduced dose.</p>
-          <form id="agri-form">
-            <label>Crop
-              <select id="a-crop"></select>
-            </label>
-            <div class="grid2">
-              <label>Area (acres)
-                <input type="number" id="a-area" min="0.1" step="0.1" value="1" required />
-              </label>
-              <label>Soil type
-                <select id="a-soiltype">
-                  <option value="loam" selected>Loam</option>
-                  <option value="clay">Clay</option>
-                  <option value="sandy">Sandy</option>
-                  <option value="red">Red soil</option>
-                  <option value="black">Black soil</option>
-                </select>
-              </label>
-            </div>
-            <div class="grid2">
-              <label>Soil nitrogen (test)
-                <select id="a-n"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
-              </label>
-              <label>Soil phosphorus (test)
-                <select id="a-p"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
-              </label>
-            </div>
-            <label>Soil potash (test)
-              <select id="a-k"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
-            </label>
-            <button type="submit" class="btn btn-green">Get recommendation</button>
-          </form>
-          <div class="results" id="a-result" aria-live="polite"></div>
-        </div>
+        <section class="block" id="a-how">
+          <div class="sec-head"><h2>How it works</h2></div>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div>
+              <h3>Pick crop, area and soil</h3>
+              <p>Choose the crop, your acreage, soil type, and the N / P / K levels from your soil health card (low, medium or high).</p>
+            </div></div>
+            <div class="step"><div class="num">2</div><div>
+              <h3>Doses are adjusted and converted</h3>
+              <p>Base per-acre NPK is scaled by soil levels and area, then converted into urea, DAP and MOP kilograms and bags.</p>
+            </div></div>
+            <div class="step"><div class="num">3</div><div>
+              <h3>Follow the schedule</h3>
+              <p>Apply basal fertilizer at sowing/transplanting, then top-dress urea at each growth stage listed, with the crop guide alongside.</p>
+            </div></div>
+          </div>
+        </section>
 
-        <p class="note">Demo scope: recommendation values are demo figures for common Tamil Nadu crops. Production use needs soil-health-card data and state agricultural university (TNAU) recommendations — confirm with your soil health card and local agriculture office.</p>
-      </section>
+        <section class="block" id="a-calc">
+          <div class="sec-head">
+            <h2>Live fertilizer calculator</h2>
+            <p>Low soil nutrient → higher dose · High soil nutrient → reduced dose.</p>
+          </div>
+          <div class="card">
+            <h3>Fertilizer calculator</h3>
+            <p class="hint">Enter your crop and soil details, then tap Get recommendation.</p>
+            <form id="agri-form">
+              <label>Crop
+                <select id="a-crop"></select>
+              </label>
+              <div class="grid2">
+                <label>Area (acres)
+                  <input type="number" id="a-area" min="0.1" step="0.1" value="1" required />
+                </label>
+                <label>Soil type
+                  <select id="a-soiltype">
+                    <option value="loam" selected>Loam</option>
+                    <option value="clay">Clay</option>
+                    <option value="sandy">Sandy</option>
+                    <option value="red">Red soil</option>
+                    <option value="black">Black soil</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid2">
+                <label>Soil nitrogen (test)
+                  <select id="a-n"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+                </label>
+                <label>Soil phosphorus (test)
+                  <select id="a-p"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+                </label>
+              </div>
+              <label>Soil potash (test)
+                <select id="a-k"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+              </label>
+              <button type="submit" class="btn btn-green btn-block">Get recommendation</button>
+            </form>
+            <div class="results" id="a-result" aria-live="polite"></div>
+          </div>
+        </section>
 
-      <!-- ================= B2B ENGINE ================= -->
-      <section class="panel" id="panel-b2b" role="tabpanel" aria-labelledby="tab-b2b">
-        <div class="proj-head">
-          <h2>B2B Lead Intelligence Engine</h2>
-          <p>Public prospect signals → intent detection, pain-point extraction and urgency scoring → a personalised outreach draft where every hook traces back to a detected signal.</p>
+        <section class="block" id="a-library">
+          <div class="sec-head">
+            <h2>Crop guide library</h2>
+            <p>All 6 crops in the dataset — base nutrient needs per acre, application stages, and the field guide in English and Tamil.</p>
+          </div>
+          <div class="dir-grid" id="a-crop-grid"></div>
+        </section>
+
+        <section class="block" id="a-faq">
+          <div class="sec-head"><h2>FAQ</h2></div>
+          <details class="faq">
+            <summary>Where do the dose numbers come from?</summary>
+            <p>Each crop has a base NPK requirement per acre in the dataset. Your soil-test level scales it (low ×1.25, medium ×1.0, high ×0.6), and the area multiplies it. These are demo figures for common Tamil Nadu crops — see the limitations note below.</p>
+          </details>
+          <details class="faq">
+            <summary>Why is DAP calculated before urea?</summary>
+            <p>DAP supplies both phosphorus and some nitrogen (18% N, 46% P). The calculator meets the phosphorus need with DAP first, credits the nitrogen it brings, and only then tops up the remaining nitrogen with urea — so you never double-count.</p>
+          </details>
+          <details class="faq">
+            <summary>I don't have a soil test. What should I pick?</summary>
+            <p>Choose "Medium" for all three as a neutral starting point, and get a soil health card test done before the next season — the adjustment is where most of the saving is.</p>
+          </details>
+          <details class="faq">
+            <summary>Why split the urea into stages?</summary>
+            <p>Nitrogen leaches and volatilises quickly. Splitting it across growth stages means more of it reaches the plant and less is lost — the schedule in your result follows each crop's stages.</p>
+          </details>
+        </section>
+
+        <section class="block" id="a-roadmap">
+          <div class="sec-head"><h2>Roadmap</h2></div>
+          <ul class="roadmap">
+            <li><b>Soil health card import</b> — enter exact lab values (kg/ha) instead of low/medium/high bands.</li>
+            <li><b>TNAU recommendation tables</b> — replace demo doses with Tamil Nadu Agricultural University figures per crop and season.</li>
+            <li><b>Crop-disease prediction</b> — photo-based leaf disease detection, from the original AgriBoost design.</li>
+            <li><b>More crops &amp; seasons</b> — expand beyond the 6 demo crops, with karif/rabi variations.</li>
+          </ul>
+          <div class="note"><b>Honest limitations:</b> recommendation values are demo figures for common Tamil Nadu crops. Production use needs soil-health-card data and state agricultural university (TNAU) recommendations — confirm with your soil health card and local agriculture office before applying.</div>
+        </section>
+
+        <footer class="site">
+          <b style="color:var(--text);">AgriBoost</b> — a portfolio project by Sakthivel K
+          <div class="flinks">
+            <a href="#/">← All projects</a>
+            <a href="#/niyati">NIYATI AI →</a>
+            <a href="#/b2b">B2B Engine →</a>
+            <a href="https://www.linkedin.com/in/sakthivel1809" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Sakthivel1809" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          Demo figures — confirm with your soil health card and local agriculture office.
+        </footer>
+      </main>
+
+      <!-- ================= B2B ENGINE WEBSITE ================= -->
+      <main class="page" id="page-b2b" data-accent="amber">
+        <header class="hero">
+          <p class="who">B2B Lead Intelligence Engine</p>
+          <h1>Outreach that starts from what your prospect actually said</h1>
+          <p class="sub">Generic cold email gets ignored. This engine reads a prospect's public signals — expansion news, hiring posts, cost complaints, product launches — detects their intent and pain points, scores how urgent the moment is, and drafts a personalised outreach message where every hook traces back to a real signal.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-amber" data-scroll="b-analyser">Analyse a lead</button>
+            <button type="button" class="btn btn-ghost" data-scroll="b-eval-section">See the evaluation</button>
+          </div>
+          <div class="stats">
+            <span class="stat"><b>8</b> intents detected</span>
+            <span class="stat"><b>11/12</b> on the labeled demo set</span>
+            <span class="stat"><b>4</b> sample leads to try</span>
+          </div>
+          <nav class="subnav" aria-label="On this page">
+            <button type="button" data-scroll="b-problem">The problem</button>
+            <button type="button" data-scroll="b-pipeline">Pipeline</button>
+            <button type="button" data-scroll="b-analyser">Live analyser</button>
+            <button type="button" data-scroll="b-eval-section">Evaluation</button>
+            <button type="button" data-scroll="b-faq">FAQ</button>
+            <button type="button" data-scroll="b-roadmap">Roadmap</button>
+          </nav>
+        </header>
+
+        <section class="block" id="b-problem">
+          <div class="sec-head">
+            <h2>The problem</h2>
+            <p>Sales teams send thousands of near-identical cold emails because researching every prospect by hand doesn't scale. Prospects can tell — reply rates sit in low single digits. Meanwhile the signals that would make outreach relevant are public: a company announcing expansion, a manager complaining about costs, a team hiring aggressively. The work is collecting those signals and turning them into a message that sounds researched — because it is.</p>
+          </div>
+        </section>
+
+        <section class="block" id="b-pipeline">
+          <div class="sec-head"><h2>The pipeline — how it works</h2></div>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div>
+              <h3>Collect signals</h3>
+              <p>Public posts, news and earnings-call notes about the prospect are gathered into one text. In this demo you paste them (or pick a sample lead); the original design enriches them from lead databases.</p>
+            </div></div>
+            <div class="step"><div class="num">2</div><div>
+              <h3>Detect intent &amp; pain</h3>
+              <p>The text is scored against 8 buying intents — expansion, cost pressure, hiring, product launch, vendor evaluation, competition, delays, partnership — with the exact keywords kept as evidence. Pain-point patterns are extracted separately.</p>
+            </div></div>
+            <div class="step"><div class="num">3</div><div>
+              <h3>Score urgency</h3>
+              <p>Time signals ("urgently", "this quarter", "budget approved", "evaluating") are weighted into a 0–1 urgency score with a low / medium / high band — so reps know who to contact today.</p>
+            </div></div>
+            <div class="step"><div class="num">4</div><div>
+              <h3>Draft the outreach</h3>
+              <p>A draft is assembled from the strongest pain point and the top intent — every sentence hooks to a detected signal, never a generic template blast.</p>
+            </div></div>
+          </div>
           <div class="tags">
             <span class="tag">8-intent detection</span>
             <span class="tag">Pain-point extraction</span>
             <span class="tag">Urgency scoring</span>
             <span class="tag">Outreach drafting</span>
+            <span class="tag">Original design: fine-tuned DeBERTa-v3, 47-class intent</span>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <h3>Try a sample lead</h3>
-          <p class="hint">Tap a lead to load it, or edit the form with your own signals.</p>
-          <div class="samples" id="b-samples"></div>
-          <form id="b2b-form">
-            <div class="grid2">
-              <label>Prospect name
-                <input type="text" id="b-name" autocomplete="off" />
+        <section class="block" id="b-analyser">
+          <div class="sec-head">
+            <h2>Live analyser</h2>
+            <p>Tap a sample lead to load it into the analyser, or write your own signals and analyse those.</p>
+          </div>
+          <div class="card">
+            <h3>Sample leads</h3>
+            <p class="hint">Fictional companies, realistic signals. Tap one to analyse it.</p>
+            <div class="samples" id="b-samples"></div>
+            <form id="b2b-form">
+              <div class="grid2">
+                <label>Prospect name
+                  <input type="text" id="b-name" autocomplete="off" />
+                </label>
+                <label>Company
+                  <input type="text" id="b-company" autocomplete="off" />
+                </label>
+              </div>
+              <label>Role
+                <input type="text" id="b-role" autocomplete="off" />
               </label>
-              <label>Company
-                <input type="text" id="b-company" autocomplete="off" />
+              <label>Public signals (posts, news, earnings-call notes)
+                <textarea id="b-signals"></textarea>
               </label>
-            </div>
-            <label>Role
-              <input type="text" id="b-role" autocomplete="off" />
-            </label>
-            <label>Public signals (posts, news, earnings-call notes)
-              <textarea id="b-signals"></textarea>
-            </label>
-            <button type="submit" class="btn btn-amber">Analyse + draft outreach</button>
-          </form>
-          <div class="results" id="b-result" aria-live="polite"></div>
-        </div>
+              <button type="submit" class="btn btn-amber btn-block">Analyse + draft outreach</button>
+            </form>
+            <div class="results" id="b-result" aria-live="polite"></div>
+          </div>
+        </section>
 
-        <p class="note" id="b-eval"></p>
-        <p class="note">Honest scope: this demo uses transparent keyword-scored NLP — it is <b>not</b> the fine-tuned DeBERTa-v3 model from the original design, and it does not claim the original experiment's 11.7% reply-rate result. Sample leads are fictional; no paid data sources are connected. The accuracy figure above is intent accuracy on 12 labeled demo texts — a pipeline sanity check, not a production metric.</p>
-      </section>
+        <section class="block" id="b-eval-section">
+          <div class="sec-head"><h2>Evaluation</h2></div>
+          <div class="card">
+            <p class="big-score" id="b-eval-score">– <span>intent accuracy on the labeled demo set</span></p>
+            <p class="hint" id="b-eval" style="margin-top:8px;"></p>
+            <p style="color:var(--muted);font-size:.93rem;margin:0;">The check runs live in this page, on the same 12 labeled texts the Python version's tests use — 6 intents × 2 phrasings each. It's a pipeline sanity check that the ported logic behaves identically, not a production benchmark.</p>
+          </div>
+          <div class="note"><b>Honest scope:</b> this demo uses transparent keyword-scored NLP — it is <b>not</b> the fine-tuned DeBERTa-v3 model from the original design (47-class intent detection), and it does not claim the original experiment's 11.7% reply-rate / 5.8× improvement result. Sample leads are fictional; no paid data sources (ZoomInfo-style enrichment) are connected.</div>
+        </section>
 
-      <footer>
-        Rebuilt portfolio MVPs by Sakthivel K · Pure client-side demos — the same logic as the Python originals, ported to JavaScript.<br />
-        NIYATI AI · AgriBoost · B2B Lead Intelligence Engine
-      </footer>
+        <section class="block" id="b-faq">
+          <div class="sec-head"><h2>FAQ</h2></div>
+          <details class="faq">
+            <summary>How is intent detected?</summary>
+            <p>Each of the 8 intents has a keyword set. Matching keywords raise that intent's score (0.4 base + 0.2 per hit, capped at 1.0), and the matched keywords are shown as evidence under the result — the scoring is fully transparent, unlike a black-box classifier.</p>
+          </details>
+          <details class="faq">
+            <summary>What makes the urgency score go up?</summary>
+            <p>Time-pressure language: "urgently" or "immediately" (+0.35), "budget approved" (+0.30), "this quarter / this month" (+0.25), "evaluating / shortlist" (+0.20), "hiring" (+0.15), "announced" (+0.10), "planning" (+0.05). Scores ≥ 0.5 are high, ≥ 0.25 medium.</p>
+          </details>
+          <details class="faq">
+            <summary>Is the outreach draft written by an AI model?</summary>
+            <p>In this demo, no — it's assembled from templates keyed to the top intent and strongest pain point, which keeps every hook traceable to a signal. The original design used a fine-tuned DeBERTa-v3 for intent classification across 47 classes.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I analyse my own prospect?</summary>
+            <p>Yes — edit the name, company and signals in the form with any public text (a LinkedIn post, a news quote) and tap Analyse. It all runs in your browser; nothing is sent anywhere.</p>
+          </details>
+        </section>
+
+        <section class="block" id="b-roadmap">
+          <div class="sec-head"><h2>Roadmap</h2></div>
+          <ul class="roadmap">
+            <li><b>Transformer intent model</b> — swap keyword scoring for the fine-tuned DeBERTa-v3 classifier (47 classes) from the original design.</li>
+            <li><b>Signal connectors</b> — pull posts and news automatically instead of paste-in text.</li>
+            <li><b>LLM drafting</b> — generate drafts with an LLM constrained to cite detected signals only.</li>
+            <li><b>Reply tracking</b> — close the loop: score which signal combinations actually earn replies.</li>
+          </ul>
+        </section>
+
+        <footer class="site">
+          <b style="color:var(--text);">B2B Lead Intelligence Engine</b> — a portfolio project by Sakthivel K
+          <div class="flinks">
+            <a href="#/">← All projects</a>
+            <a href="#/niyati">NIYATI AI →</a>
+            <a href="#/agri">AgriBoost →</a>
+            <a href="https://www.linkedin.com/in/sakthivel1809" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Sakthivel1809" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          Demo uses transparent keyword NLP — not the fine-tuned DeBERTa-v3 model from the original design.
+        </footer>
+      </main>
     </div>
 
     <script>
@@ -357,6 +890,33 @@
       function round1(x) { return Math.round(x * 10) / 10; }
       function round2(x) { return Math.round(x * 100) / 100; }
 
+      /* ==================== ROUTER (hash routes) ==================== */
+      var ROUTES = { "": "home", "/": "home", "/niyati": "niyati", "/agri": "agri", "/b2b": "b2b" };
+      function currentRoute() {
+        var h = window.location.hash.replace(/^#/, "");
+        return ROUTES.hasOwnProperty(h) ? ROUTES[h] : "home";
+      }
+      function applyRoute() {
+        var route = currentRoute();
+        ["home", "niyati", "agri", "b2b"].forEach(function (name) {
+          $("page-" + name).classList.toggle("active", name === route);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".navlinks a, .brand"), function (a) {
+          if (a.getAttribute("data-route") === route) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", applyRoute);
+
+      /* In-page section scrolling (per project site) */
+      Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var target = $(btn.getAttribute("data-scroll"));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
       /* ==================== DATA (embedded from the Python projects) ==================== */
 
       var SCHEMES = [{"benefit":"Income support of Rs. 6,000 per year to eligible farmer families, paid in instalments.","category":"Farmer income support","description":"Central scheme giving direct income support to land-holding farmer families. Beneficiaries are identified by state/UT governments and money is transferred directly to bank accounts.","documents":["Aadhaar","Land records","Bank account details"],"id":"pm-kisan","name":"PM-KISAN Samman Nidhi","rules":{"occupation":["farmer"],"requires_land":true},"source":"https://pmkisan.gov.in/"},{"benefit":"Health cover of up to Rs. 5 lakh per family per year for hospital treatment at empanelled hospitals.","category":"Health insurance","description":"Public health insurance scheme for vulnerable families identified from socio-economic data. Covers secondary and tertiary hospitalisation, including many surgeries and treatments.","documents":["Aadhaar or ration card","Family ID / PM-JAY card"],"id":"pm-jay","name":"Ayushman Bharat PM-JAY","rules":{"max_income":300000},"source":"https://pmjay.gov.in/"},{"benefit":"Deposit-free LPG connection to women from low-income households.","category":"Clean cooking fuel","description":"Scheme to provide clean cooking fuel to women in poor households, reducing smoke exposure from firewood and other traditional fuels.","documents":["Aadhaar","Ration card","Bank account details"],"id":"pm-ujjwala","name":"PM Ujjwala Yojana","rules":{"gender":["female"],"max_income":200000},"source":"https://www.pmuy.gov.in/"},{"benefit":"Scholarship support for students studying after Class 10, applied through the National Scholarship Portal.","category":"Student scholarship","description":"Central and state scholarship schemes for post-matric students, including SC, ST, OBC and minority categories, covering maintenance allowance and course fees as per scheme norms.","documents":["Aadhaar","Income certificate","Caste/category certificate","Previous mark sheet","Bank account details"],"id":"post-matric-scholarship","name":"Post-Matric Scholarship (NSP)","rules":{"max_income":250000,"min_age":15,"occupation":["student"]},"source":"https://scholarships.gov.in/"},{"benefit":"Financial assistance to rural households for building a pucca house.","category":"Housing","description":"Rural housing scheme for households living in kutcha or dilapidated houses, identified through socio-economic data and gram sabha verification.","documents":["Aadhaar","Job card","Bank account details"],"id":"pm-awas","name":"PM Awas Yojana (Gramin)","rules":{"max_income":300000,"requires_rural":true},"source":"https://pmayg.nic.in/"},{"benefit":"Guaranteed monthly pension of Rs. 1,000 to Rs. 5,000 after age 60, based on contribution.","category":"Pension","description":"Pension scheme focused on workers in the unorganised sector. Subscribers contribute monthly during working years and receive a fixed pension after turning 60.","documents":["Aadhaar","Bank account details"],"id":"atal-pension","name":"Atal Pension Yojana","rules":{"max_age":40,"min_age":18},"source":"https://www.npscra.nsdl.co.in/scheme-details.php"},{"benefit":"Collateral-free loans up to Rs. 10 lakh for micro and small business activities.","category":"Business loan","description":"Loan scheme for non-farm income-generating activities such as small shops, services and manufacturing units, through banks and micro-finance institutions.","documents":["Aadhaar","Business proof","Bank statements"],"id":"pm-mudra","name":"PM MUDRA Yojana","rules":{"min_age":18,"occupation":["self_employed","business"]},"source":"https://www.mudra.org.in/"},{"benefit":"Small savings scheme for a girl child, opened by a parent or guardian before she turns 10.","category":"Girl child savings","description":"Government-backed savings scheme for the education and marriage expenses of a girl child, with tax benefits and a government-notified interest rate.","documents":["Girl child's birth certificate","Parent/guardian Aadhaar and PAN"],"id":"sukanya-samriddhi","name":"Sukanya Samriddhi Yojana","rules":{"requires_girl_child_under_10":true},"source":"https://www.indiapost.gov.in/"}];
@@ -366,19 +926,6 @@
       var LEADS = [{"company":"FreshKart Logistics","name":"Priya Nair","role":"VP Operations","signals":"Posted about warehouse delays and rising delivery costs. Company announced expansion to 3 new cities this quarter. Hiring 40 warehouse staff urgently."},{"company":"MediServe Clinics","name":"Arun Kumar","role":"Head of Growth","signals":"Earnings call mentioned patient acquisition cost is climbing. Launched a new telemedicine product last month. Team is evaluating marketing automation tools."},{"company":"BuildRight Constructions","name":"Vikram Shah","role":"Procurement Manager","signals":"Complained about supplier delays and material cost overruns on two projects. Budget approved for vendor management software this financial year."},{"company":"EduSpark Learning","name":"Divya Menon","role":"Founder","signals":"Student enrolment growth slowed after a competitor launched. Planning a rebrand and new course categories. Looking for partnerships with colleges."}];
 
       var LABELED = [{"intent":"expansion","text":"We are expanding to new cities and scaling operations fast"},{"intent":"expansion","text":"Opening two new branches and growing the team this year"},{"intent":"cost_pressure","text":"Rising costs are hurting our margins badly"},{"intent":"cost_pressure","text":"Delivery costs keep climbing every quarter"},{"intent":"hiring","text":"Urgently hiring warehouse staff and drivers"},{"intent":"hiring","text":"We have many open positions and need candidates quickly"},{"intent":"product_launch","text":"Launched a new product last month and need users"},{"intent":"product_launch","text":"Our new app release is live, planning the launch campaign"},{"intent":"vendor_evaluation","text":"Evaluating vendors for marketing automation software"},{"intent":"vendor_evaluation","text":"Comparing tools and shortlisting suppliers this month"},{"intent":"competition","text":"A competitor launched and our growth slowed"},{"intent":"competition","text":"Losing market share to a new rival in our segment"}];
-
-      /* ==================== TABS ==================== */
-      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-      function selectTab(name, focusPanel) {
-        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false"); });
-        ["niyati", "agri", "b2b"].forEach(function (n) {
-          $("panel-" + n).classList.toggle("active", n === name);
-        });
-        if (focusPanel) { window.scrollTo({ top: 0, behavior: "smooth" }); }
-      }
-      tabs.forEach(function (t) {
-        t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab"), false); });
-      });
 
       /* ==================== NIYATI AI ==================== */
       var STOPWORDS = {};
@@ -497,6 +1044,17 @@
           confidence: hits[0].score };
       }
 
+      function schemeCard(m, showWhy) {
+        return '<article class="scheme">' +
+          '<span class="cat cat-sky">' + esc(m.category) + '</span>' +
+          '<h4>' + esc(m.name) + '</h4>' +
+          '<p>' + esc(m.benefit) + '</p>' +
+          (showWhy && m.why && m.why.length ? '<p class="why"><b>Why you match:</b> ' + esc(m.why.join("; ")) + '</p>' : '') +
+          '<p class="docs">Documents: ' + esc(m.documents.join(", ")) + '</p>' +
+          '<a href="' + esc(m.source) + '" target="_blank" rel="noopener">Official portal ↗</a>' +
+          '</article>';
+      }
+
       function renderMatches() {
         var profile = {
           age: Number($("n-age").value), income: Number($("n-income").value),
@@ -507,20 +1065,11 @@
         var matches = matchSchemes(profile);
         var box = $("n-matches");
         if (!matches.length) {
-          box.innerHTML = '<div class="empty">No schemes matched this profile in the demo dataset. Try a different occupation, income or the family flags above.</div>';
+          box.innerHTML = '<div class="empty">No schemes matched this profile in the demo dataset. Try a different occupation, income or the family flags above — or browse the full directory below.</div>';
           return;
         }
         var html = '<p class="count-line">' + matches.length + ' scheme' + (matches.length === 1 ? "" : "s") + ' matched <span>— ranked by how many rules matched</span></p>';
-        html += matches.map(function (m) {
-          return '<article class="scheme">' +
-            '<span class="cat cat-sky">' + esc(m.category) + '</span>' +
-            '<h4>' + esc(m.name) + '</h4>' +
-            '<p>' + esc(m.benefit) + '</p>' +
-            (m.why.length ? '<p class="why"><b>Why you match:</b> ' + esc(m.why.join("; ")) + '</p>' : '') +
-            '<p class="docs">Documents: ' + esc(m.documents.join(", ")) + '</p>' +
-            '<a href="' + esc(m.source) + '" target="_blank" rel="noopener">Official portal ↗</a>' +
-            '</article>';
-        }).join("");
+        html += matches.map(function (m) { return schemeCard(m, true); }).join("");
         box.innerHTML = html;
       }
 
@@ -548,9 +1097,52 @@
 
       $("niyati-form").addEventListener("submit", function (e) { e.preventDefault(); renderMatches(); });
       $("niyati-ask-form").addEventListener("submit", function (e) { e.preventDefault(); renderAnswer(); });
-      Array.prototype.forEach.call(document.querySelectorAll(".examples button"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll("#n-ask .examples button"), function (b) {
         b.addEventListener("click", function () { $("n-question").value = b.getAttribute("data-q"); renderAnswer(); });
       });
+
+      /* ---------- NIYATI scheme directory (search + category filter) ---------- */
+      var dirCategory = "All";
+      (function buildDirFilters() {
+        var cats = ["All"];
+        SCHEMES.forEach(function (s) { if (cats.indexOf(s.category) < 0) cats.push(s.category); });
+        $("n-dir-filters").innerHTML = cats.map(function (c) {
+          return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === "All" ? "true" : "false") + '">' + esc(c) + '</button>';
+        }).join("");
+        Array.prototype.forEach.call(document.querySelectorAll("#n-dir-filters button"), function (b) {
+          b.addEventListener("click", function () {
+            dirCategory = b.getAttribute("data-cat");
+            Array.prototype.forEach.call(document.querySelectorAll("#n-dir-filters button"), function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            renderDirectory();
+          });
+        });
+      })();
+
+      function renderDirectory() {
+        var q = ($("n-dir-search").value || "").toLowerCase().trim();
+        var list = SCHEMES.filter(function (s) {
+          if (dirCategory !== "All" && s.category !== dirCategory) return false;
+          if (!q) return true;
+          var hay = (s.name + " " + s.category + " " + s.description + " " + s.benefit).toLowerCase();
+          return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+        });
+        $("n-dir-count").innerHTML = list.length + ' of ' + SCHEMES.length + ' schemes <span>shown</span>';
+        $("n-dir-grid").innerHTML = list.length
+          ? list.map(function (s) {
+              return '<article class="scheme">' +
+                '<span class="cat cat-sky">' + esc(s.category) + '</span>' +
+                '<h4>' + esc(s.name) + '</h4>' +
+                '<p>' + esc(s.description) + '</p>' +
+                '<p><b>Benefit:</b> ' + esc(s.benefit) + '</p>' +
+                '<p class="docs">Documents: ' + esc(s.documents.join(", ")) + '</p>' +
+                '<a href="' + esc(s.source) + '" target="_blank" rel="noopener">Official portal ↗</a>' +
+                '</article>';
+            }).join("")
+          : '<div class="empty">No schemes match that search. Try a different keyword or the "All" category.</div>';
+      }
+      $("n-dir-search").addEventListener("input", renderDirectory);
 
       /* ==================== AGRIBOOST ==================== */
       var FERTILIZERS = {
@@ -631,6 +1223,33 @@
         return '<option value="' + esc(c.id) + '">' + esc(c.name_en) + ' (' + esc(c.name_ta) + ')</option>';
       }).join("");
       $("agri-form").addEventListener("submit", function (e) { e.preventDefault(); renderAgri(); });
+
+      /* ---------- AgriBoost crop guide library ---------- */
+      $("a-crop-grid").innerHTML = CROPS.map(function (c) {
+        var stages = c.splits.map(function (s) {
+          return esc(s.en) + ' — ' + s.pct_n + '% of N';
+        }).join("<br />");
+        return '<article class="scheme">' +
+          '<span class="cat cat-green">' + esc(c.name_en) + ' · ' + esc(c.name_ta) + '</span>' +
+          '<h4>' + esc(c.name_en) + '</h4>' +
+          '<div class="nutri">' +
+            '<div><div class="v">' + c.npk_kg_per_acre.n + ' kg</div><div class="k">N / acre</div></div>' +
+            '<div><div class="v">' + c.npk_kg_per_acre.p + ' kg</div><div class="k">P / acre</div></div>' +
+            '<div><div class="v">' + c.npk_kg_per_acre.k + ' kg</div><div class="k">K / acre</div></div>' +
+          '</div>' +
+          '<p class="docs" style="color:var(--muted);">' + stages + '</p>' +
+          '<p>' + esc(c.guide_en) + '</p>' +
+          '<p class="guide-ta">' + esc(c.guide_ta) + '</p>' +
+          '<button type="button" class="btn btn-ghost" data-crop-pick="' + esc(c.id) + '" style="min-height:44px;font-size:.88rem;">Calculate for this crop</button>' +
+          '</article>';
+      }).join("");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-crop-pick]"), function (b) {
+        b.addEventListener("click", function () {
+          $("a-crop").value = b.getAttribute("data-crop-pick");
+          renderAgri();
+          $("a-calc").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
 
       /* ==================== B2B LEAD INTELLIGENCE ENGINE ==================== */
       var INTENTS = {
@@ -740,7 +1359,7 @@
           '<p class="docs">Urgency signals: ' + esc(r.urgency.signals.join(", ") || "none") + '</p>' +
           '<p style="margin-top:12px;"><b>Outreach draft</b> <span class="docs">— every hook traces to a signal above</span></p>' +
           '<pre class="draft" id="b-draft"></pre>' +
-          '<button type="button" class="btn btn-ghost" id="b-copy">Copy draft</button>' +
+          '<button type="button" class="btn btn-ghost btn-block" id="b-copy" style="min-height:48px;">Copy draft</button>' +
           '</article>';
         $("b-draft").textContent = lastDraft;
         $("b-copy").addEventListener("click", function () {
@@ -771,7 +1390,7 @@
 
       $("b-samples").innerHTML = LEADS.map(function (lead, i) {
         return '<button type="button" data-i="' + i + '" aria-pressed="false"><b>' + esc(lead.name) + '</b> — ' + esc(lead.company) +
-          '<span>' + esc(lead.role) + '</span></button>';
+          '<span>' + esc(lead.role) + ' · tap to analyse</span></button>';
       }).join("");
       Array.prototype.forEach.call(document.querySelectorAll("#b-samples button"), function (b) {
         b.addEventListener("click", function () {
@@ -790,12 +1409,15 @@
         });
         $("b-eval").textContent = "Live check in this page: intent detection scored " + correct + "/" + LABELED.length +
           " (" + Math.round(correct / LABELED.length * 100) + "%) on the labeled demo set — the same evaluation the Python version runs.";
+        $("b-eval-score").innerHTML = correct + "/" + LABELED.length + ' <span>intent accuracy on the labeled demo set</span>';
       })();
 
       /* ==================== INITIAL RUNS ==================== */
+      applyRoute();
       renderMatches();
       $("n-question").value = "pension after 60";
       renderAnswer();
+      renderDirectory();
       renderAgri();
       loadLead(0, true);
     </script>
