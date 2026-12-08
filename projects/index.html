@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Project Demos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#081226; --bg-soft:#0b1a33; --card:#101f3a; --card-2:#0c1930;
+        --line:#22365a; --line-soft:#1a2c4c;
+        --text:#e9eff9; --muted:#a3b6d3; --faint:#7188ab;
+        --sky:#38bdf8; --sky-dim:rgba(56,189,248,.14);
+        --green:#4ade80; --green-dim:rgba(74,222,128,.13);
+        --amber:#fbbf24; --amber-dim:rgba(251,191,36,.13);
+        --rose:#fb7185;
+        --radius:16px;
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0; background:var(--bg); color:var(--text);
+        font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+        font-size:16px; line-height:1.55;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;}
+
+      /* ---------- header ---------- */
+      .who{margin:0 0 6px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--sky);text-transform:uppercase;}
+      h1{margin:0 0 10px;font-size:1.72rem;line-height:1.18;font-weight:800;letter-spacing:-.01em;}
+      .sub{margin:0;color:var(--muted);font-size:.98rem;max-width:56ch;}
+      .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+      .stat{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:999px;
+        padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--muted);}
+      .stat b{color:var(--text);font-weight:800;}
+
+      /* ---------- tabs ---------- */
+      .tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+        margin:22px -16px 0;padding:10px 16px;background:rgba(8,18,38,.92);backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--line-soft);}
+      .tab{min-height:52px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);
+        border-radius:12px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;}
+      .tab small{font-size:.68rem;font-weight:600;color:var(--faint);letter-spacing:.02em;}
+      .tab[aria-selected="true"]{color:#06121f;border-color:transparent;}
+      .tab[data-tab="niyati"][aria-selected="true"]{background:var(--sky);}
+      .tab[data-tab="agri"][aria-selected="true"]{background:var(--green);}
+      .tab[data-tab="b2b"][aria-selected="true"]{background:var(--amber);}
+      .tab[aria-selected="true"] small{color:rgba(6,18,31,.65);}
+
+      /* ---------- panels & cards ---------- */
+      .panel{display:none;padding-top:22px;}
+      .panel.active{display:block;}
+      .proj-head h2{margin:0 0 4px;font-size:1.42rem;font-weight:800;line-height:1.2;}
+      .proj-head p{margin:0;color:var(--muted);font-size:.95rem;}
+      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+      .tag{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px 16px;margin-top:18px;}
+      .card h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;}
+      .card .hint{margin:0 0 14px;color:var(--faint);font-size:.85rem;}
+
+      /* ---------- forms ---------- */
+      label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:12px;}
+      input[type="number"],input[type="text"],select,textarea{
+        display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 12px;
+        background:#0a1730;border:1px solid var(--line);border-radius:12px;color:var(--text);
+        font:inherit;font-size:16px;font-weight:600;}
+      textarea{min-height:110px;resize:vertical;line-height:1.5;font-weight:500;}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:transparent;}
+      .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+      .checks{display:grid;gap:8px;margin:2px 0 14px;}
+      .check{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;padding:10px 12px;
+        background:#0a1730;border:1px solid var(--line-soft);border-radius:12px;color:var(--text);
+        font-size:.92rem;font-weight:600;cursor:pointer;}
+      .check input{width:22px;height:22px;flex:none;accent-color:var(--sky);margin:0;}
+      .btn{display:block;width:100%;min-height:52px;border:none;border-radius:12px;cursor:pointer;
+        font:inherit;font-weight:800;font-size:1rem;color:#06121f;padding:12px 16px;}
+      .btn-sky{background:var(--sky);} .btn-green{background:var(--green);} .btn-amber{background:var(--amber);}
+      .btn:active{transform:translateY(1px);}
+      .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:700;}
+      .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+      .examples button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+        background:var(--card-2);color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;}
+
+      /* ---------- results ---------- */
+      .results{margin-top:16px;display:grid;gap:12px;}
+      .empty{color:var(--muted);background:var(--card-2);border:1px dashed var(--line);
+        border-radius:var(--radius);padding:16px;font-size:.92rem;}
+      .scheme{background:var(--card-2);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;}
+      .scheme .cat{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+        padding:4px 9px;border-radius:999px;margin-bottom:8px;}
+      .cat-sky{background:var(--sky-dim);color:var(--sky);}
+      .cat-green{background:var(--green-dim);color:var(--green);}
+      .cat-amber{background:var(--amber-dim);color:var(--amber);}
+      .scheme h4{margin:0 0 6px;font-size:1.06rem;font-weight:800;line-height:1.3;}
+      .scheme p{margin:0 0 8px;font-size:.93rem;color:var(--text);}
+      .scheme p:last-child{margin-bottom:0;}
+      .why{color:var(--muted);font-size:.88rem;}
+      .why b{color:var(--text);}
+      .docs{color:var(--faint);font-size:.85rem;}
+      .scheme a{color:var(--sky);font-weight:700;text-decoration:none;display:inline-block;padding:6px 0;min-height:32px;}
+      .scheme a:hover{text-decoration:underline;}
+      .count-line{font-weight:800;font-size:.95rem;margin:2px 0 0;}
+      .count-line span{color:var(--muted);font-weight:600;}
+
+      table.plan{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:.93rem;}
+      table.plan th,table.plan td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line-soft);}
+      table.plan th{color:var(--faint);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;}
+      table.plan td b{font-weight:800;}
+      .nutri{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+      .nutri div{flex:1 1 30%;background:#0a1730;border:1px solid var(--line-soft);border-radius:12px;padding:10px;text-align:center;}
+      .nutri .v{font-size:1.15rem;font-weight:800;}
+      .nutri .k{font-size:.72rem;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+      .warn{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.35);color:#fecdd3;
+        border-radius:12px;padding:11px 13px;font-size:.88rem;margin-top:10px;}
+      .guide-ta{color:var(--muted);font-size:.92rem;}
+
+      .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;}
+      .chip{font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#0a1730;border:1px solid var(--line);color:var(--text);}
+      .chip em{font-style:normal;color:var(--sky);font-weight:800;}
+      .urg{display:inline-block;font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;text-transform:capitalize;}
+      .urg-high{background:rgba(251,113,133,.16);color:#fda4af;}
+      .urg-medium{background:var(--amber-dim);color:var(--amber);}
+      .urg-low{background:rgba(163,182,211,.14);color:var(--muted);}
+      pre.draft{white-space:pre-wrap;word-break:break-word;background:#0a1730;border:1px solid var(--line-soft);
+        border-radius:12px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+        font-size:.85rem;line-height:1.6;color:#cfe0f5;margin:8px 0 12px;}
+      .samples{display:grid;gap:8px;margin-bottom:14px;}
+      .samples button{min-height:48px;text-align:left;border:1px solid var(--line);background:var(--card-2);
+        color:var(--text);border-radius:12px;padding:10px 13px;font:inherit;cursor:pointer;font-size:.9rem;}
+      .samples button b{font-weight:800;}
+      .samples button span{display:block;color:var(--faint);font-size:.78rem;font-weight:600;margin-top:1px;}
+      .samples button[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-dim);}
+
+      .note{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);
+        color:var(--faint);font-size:.78rem;line-height:1.55;}
+      footer{margin-top:34px;color:var(--faint);font-size:.8rem;text-align:center;line-height:1.6;}
+      @media (min-width:560px){
+        h1{font-size:2rem;}
+        .checks{grid-template-columns:1fr 1fr 1fr;}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto;}
+        .btn:active{transform:none;}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="who">Sakthivel K · B.Tech AI &amp; Data Science</p>
+        <h1>Three projects, running live</h1>
+        <p class="sub">These are working demos of my three portfolio projects, rebuilt as MVPs. The real project logic runs entirely inside this page — no server, nothing to install. Pick a project below and try it.</p>
+        <div class="stats">
+          <span class="stat"><b>3</b> live demos</span>
+          <span class="stat"><b>8</b> welfare schemes</span>
+          <span class="stat"><b>6</b> crops</span>
+          <span class="stat"><b>4</b> sample leads</span>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Choose a project demo">
+        <button class="tab" role="tab" id="tab-niyati" data-tab="niyati" aria-selected="true" aria-controls="panel-niyati">NIYATI AI<small>Scheme finder</small></button>
+        <button class="tab" role="tab" id="tab-agri" data-tab="agri" aria-selected="false" aria-controls="panel-agri">AgriBoost<small>Fertilizer calc</small></button>
+        <button class="tab" role="tab" id="tab-b2b" data-tab="b2b" aria-selected="false" aria-controls="panel-b2b">B2B Engine<small>Lead intelligence</small></button>
+      </nav>
+
+      <!-- ================= NIYATI AI ================= -->
+      <section class="panel active" id="panel-niyati" role="tabpanel" aria-labelledby="tab-niyati">
+        <div class="proj-head">
+          <h2>NIYATI AI — Beneficiary Scheme Assistant</h2>
+          <p>Find government schemes you may be eligible for — every match explains <b>why</b>, lists the documents needed, and links to the official portal.</p>
+          <div class="tags">
+            <span class="tag">Rule-based eligibility engine</span>
+            <span class="tag">TF-IDF cited Q&amp;A</span>
+            <span class="tag">Tamil / English detection</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Check eligibility</h3>
+          <p class="hint">Fill a profile and tap Find schemes.</p>
+          <form id="niyati-form">
+            <div class="grid2">
+              <label>Age
+                <input type="number" id="n-age" min="0" max="120" value="21" required />
+              </label>
+              <label>Annual family income (₹)
+                <input type="number" id="n-income" min="0" step="1000" value="180000" required />
+              </label>
+            </div>
+            <div class="grid2">
+              <label>Occupation
+                <select id="n-occupation">
+                  <option value="student" selected>Student</option>
+                  <option value="farmer">Farmer</option>
+                  <option value="self_employed">Self-employed</option>
+                  <option value="business">Business owner</option>
+                  <option value="employed">Employed</option>
+                  <option value="unemployed">Unemployed</option>
+                </select>
+              </label>
+              <label>Gender
+                <select id="n-gender">
+                  <option value="male" selected>Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </label>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="n-land" /> Family owns agricultural land</label>
+              <label class="check"><input type="checkbox" id="n-rural" /> Rural household</label>
+              <label class="check"><input type="checkbox" id="n-girl" /> Girl child below 10 in family</label>
+            </div>
+            <button type="submit" class="btn btn-sky">Find schemes</button>
+          </form>
+          <div class="results" id="n-matches" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>Ask about a scheme</h3>
+          <p class="hint">Answers come only from the scheme dataset, with official sources. If nothing matches, it says so honestly.</p>
+          <form id="niyati-ask-form">
+            <label>Your question
+              <input type="text" id="n-question" placeholder="e.g. scholarship for students?" autocomplete="off" />
+            </label>
+            <button type="submit" class="btn btn-ghost">Ask</button>
+          </form>
+          <div class="examples" aria-label="Example questions">
+            <button type="button" data-q="scholarship for students after class 10">Scholarship for students</button>
+            <button type="button" data-q="pension after 60">Pension after 60</button>
+            <button type="button" data-q="loan for small business">Loan for small business</button>
+            <button type="button" data-q="health cover for hospital treatment">Health cover</button>
+            <button type="button" data-q="money for farmers with land">Farmer income support</button>
+          </div>
+          <div class="results" id="n-answer" aria-live="polite"></div>
+        </div>
+
+        <p class="note">Demo scope: small demo dataset of 8 schemes with simplified eligibility rules — always verify eligibility on the official scheme portal before applying. No real Aadhaar/KYC integration (that needs authorised government APIs). Voice features from the original design are roadmap items, not in this MVP.</p>
+      </section>
+
+      <!-- ================= AGRIBOOST ================= -->
+      <section class="panel" id="panel-agri" role="tabpanel" aria-labelledby="tab-agri">
+        <div class="proj-head">
+          <h2>AgriBoost — Smart Fertilizer Recommendations</h2>
+          <p>Fertilizer guidance from crop, soil-test levels and area — converted into real urea / DAP / MOP bags, with a stage-wise schedule and Tamil + English guides.</p>
+          <div class="tags">
+            <span class="tag">Soil-test adjusted dosing</span>
+            <span class="tag">Bag calculator</span>
+            <span class="tag">Split schedule</span>
+            <span class="tag">English + தமிழ்</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Fertilizer calculator</h3>
+          <p class="hint">Low soil nutrient → higher dose · High soil nutrient → reduced dose.</p>
+          <form id="agri-form">
+            <label>Crop
+              <select id="a-crop"></select>
+            </label>
+            <div class="grid2">
+              <label>Area (acres)
+                <input type="number" id="a-area" min="0.1" step="0.1" value="1" required />
+              </label>
+              <label>Soil type
+                <select id="a-soiltype">
+                  <option value="loam" selected>Loam</option>
+                  <option value="clay">Clay</option>
+                  <option value="sandy">Sandy</option>
+                  <option value="red">Red soil</option>
+                  <option value="black">Black soil</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid2">
+              <label>Soil nitrogen (test)
+                <select id="a-n"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+              </label>
+              <label>Soil phosphorus (test)
+                <select id="a-p"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+              </label>
+            </div>
+            <label>Soil potash (test)
+              <select id="a-k"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+            </label>
+            <button type="submit" class="btn btn-green">Get recommendation</button>
+          </form>
+          <div class="results" id="a-result" aria-live="polite"></div>
+        </div>
+
+        <p class="note">Demo scope: recommendation values are demo figures for common Tamil Nadu crops. Production use needs soil-health-card data and state agricultural university (TNAU) recommendations — confirm with your soil health card and local agriculture office.</p>
+      </section>
+
+      <!-- ================= B2B ENGINE ================= -->
+      <section class="panel" id="panel-b2b" role="tabpanel" aria-labelledby="tab-b2b">
+        <div class="proj-head">
+          <h2>B2B Lead Intelligence Engine</h2>
+          <p>Public prospect signals → intent detection, pain-point extraction and urgency scoring → a personalised outreach draft where every hook traces back to a detected signal.</p>
+          <div class="tags">
+            <span class="tag">8-intent detection</span>
+            <span class="tag">Pain-point extraction</span>
+            <span class="tag">Urgency scoring</span>
+            <span class="tag">Outreach drafting</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Try a sample lead</h3>
+          <p class="hint">Tap a lead to load it, or edit the form with your own signals.</p>
+          <div class="samples" id="b-samples"></div>
+          <form id="b2b-form">
+            <div class="grid2">
+              <label>Prospect name
+                <input type="text" id="b-name" autocomplete="off" />
+              </label>
+              <label>Company
+                <input type="text" id="b-company" autocomplete="off" />
+              </label>
+            </div>
+            <label>Role
+              <input type="text" id="b-role" autocomplete="off" />
+            </label>
+            <label>Public signals (posts, news, earnings-call notes)
+              <textarea id="b-signals"></textarea>
+            </label>
+            <button type="submit" class="btn btn-amber">Analyse + draft outreach</button>
+          </form>
+          <div class="results" id="b-result" aria-live="polite"></div>
+        </div>
+
+        <p class="note" id="b-eval"></p>
+        <p class="note">Honest scope: this demo uses transparent keyword-scored NLP — it is <b>not</b> the fine-tuned DeBERTa-v3 model from the original design, and it does not claim the original experiment's 11.7% reply-rate result. Sample leads are fictional; no paid data sources are connected. The accuracy figure above is intent accuracy on 12 labeled demo texts — a pipeline sanity check, not a production metric.</p>
+      </section>
+
+      <footer>
+        Rebuilt portfolio MVPs by Sakthivel K · Pure client-side demos — the same logic as the Python originals, ported to JavaScript.<br />
+        NIYATI AI · AgriBoost · B2B Lead Intelligence Engine
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function inr(n) { return Number(n).toLocaleString("en-IN"); }
+      function round1(x) { return Math.round(x * 10) / 10; }
+      function round2(x) { return Math.round(x * 100) / 100; }
+
+      /* ==================== DATA (embedded from the Python projects) ==================== */
+
+      var SCHEMES = [{"benefit":"Income support of Rs. 6,000 per year to eligible farmer families, paid in instalments.","category":"Farmer income support","description":"Central scheme giving direct income support to land-holding farmer families. Beneficiaries are identified by state/UT governments and money is transferred directly to bank accounts.","documents":["Aadhaar","Land records","Bank account details"],"id":"pm-kisan","name":"PM-KISAN Samman Nidhi","rules":{"occupation":["farmer"],"requires_land":true},"source":"https://pmkisan.gov.in/"},{"benefit":"Health cover of up to Rs. 5 lakh per family per year for hospital treatment at empanelled hospitals.","category":"Health insurance","description":"Public health insurance scheme for vulnerable families identified from socio-economic data. Covers secondary and tertiary hospitalisation, including many surgeries and treatments.","documents":["Aadhaar or ration card","Family ID / PM-JAY card"],"id":"pm-jay","name":"Ayushman Bharat PM-JAY","rules":{"max_income":300000},"source":"https://pmjay.gov.in/"},{"benefit":"Deposit-free LPG connection to women from low-income households.","category":"Clean cooking fuel","description":"Scheme to provide clean cooking fuel to women in poor households, reducing smoke exposure from firewood and other traditional fuels.","documents":["Aadhaar","Ration card","Bank account details"],"id":"pm-ujjwala","name":"PM Ujjwala Yojana","rules":{"gender":["female"],"max_income":200000},"source":"https://www.pmuy.gov.in/"},{"benefit":"Scholarship support for students studying after Class 10, applied through the National Scholarship Portal.","category":"Student scholarship","description":"Central and state scholarship schemes for post-matric students, including SC, ST, OBC and minority categories, covering maintenance allowance and course fees as per scheme norms.","documents":["Aadhaar","Income certificate","Caste/category certificate","Previous mark sheet","Bank account details"],"id":"post-matric-scholarship","name":"Post-Matric Scholarship (NSP)","rules":{"max_income":250000,"min_age":15,"occupation":["student"]},"source":"https://scholarships.gov.in/"},{"benefit":"Financial assistance to rural households for building a pucca house.","category":"Housing","description":"Rural housing scheme for households living in kutcha or dilapidated houses, identified through socio-economic data and gram sabha verification.","documents":["Aadhaar","Job card","Bank account details"],"id":"pm-awas","name":"PM Awas Yojana (Gramin)","rules":{"max_income":300000,"requires_rural":true},"source":"https://pmayg.nic.in/"},{"benefit":"Guaranteed monthly pension of Rs. 1,000 to Rs. 5,000 after age 60, based on contribution.","category":"Pension","description":"Pension scheme focused on workers in the unorganised sector. Subscribers contribute monthly during working years and receive a fixed pension after turning 60.","documents":["Aadhaar","Bank account details"],"id":"atal-pension","name":"Atal Pension Yojana","rules":{"max_age":40,"min_age":18},"source":"https://www.npscra.nsdl.co.in/scheme-details.php"},{"benefit":"Collateral-free loans up to Rs. 10 lakh for micro and small business activities.","category":"Business loan","description":"Loan scheme for non-farm income-generating activities such as small shops, services and manufacturing units, through banks and micro-finance institutions.","documents":["Aadhaar","Business proof","Bank statements"],"id":"pm-mudra","name":"PM MUDRA Yojana","rules":{"min_age":18,"occupation":["self_employed","business"]},"source":"https://www.mudra.org.in/"},{"benefit":"Small savings scheme for a girl child, opened by a parent or guardian before she turns 10.","category":"Girl child savings","description":"Government-backed savings scheme for the education and marriage expenses of a girl child, with tax benefits and a government-notified interest rate.","documents":["Girl child's birth certificate","Parent/guardian Aadhaar and PAN"],"id":"sukanya-samriddhi","name":"Sukanya Samriddhi Yojana","rules":{"requires_girl_child_under_10":true},"source":"https://www.indiapost.gov.in/"}];
+
+      var CROPS = [{"guide_en":"Apply phosphorus and potash fully as basal dose. Split nitrogen into 3 doses: basal, tillering and panicle initiation. Avoid excess urea - it causes lodging and pest attack.","guide_ta":"பாஸ்பரஸ் மற்றும் பொட்டாஷை அடியுரமாக முழுமையாக இடவும். நைட்ரஜனை 3 பிரிவுகளாக இடவும். அதிக யூரியா பயிர் சாய்வதற்கும் பூச்சி தாக்குதலுக்கும் காரணமாகும்.","id":"paddy","name_en":"Paddy (Rice)","name_ta":"நெல்","npk_kg_per_acre":{"k":20,"n":48,"p":24},"splits":[{"en":"Basal (at transplanting)","pct_n":33,"ta":"அடியுரம்"},{"en":"Tillering stage","pct_n":33,"ta":"தூர் விடும் பருவம்"},{"en":"Panicle initiation","pct_n":34,"ta":"கதிர் உருவாகும் பருவம்"}]},{"guide_en":"Apply basal dose at sowing. Top-dress nitrogen at knee-high stage and before tasseling. Maize responds strongly to split nitrogen.","guide_ta":"விதைக்கும் போது அடியுரம் இடவும். முழங்கால் உயரத்திலும் கதிர் வருவதற்கு முன்பும் நைட்ரஜன் மேலுரமாக இடவும்.","id":"maize","name_en":"Maize","name_ta":"மக்காச்சோளம்","npk_kg_per_acre":{"k":16,"n":60,"p":30},"splits":[{"en":"Basal (at sowing)","pct_n":25,"ta":"அடியுரம்"},{"en":"Knee-high stage","pct_n":50,"ta":"முழங்கால் உயர பருவம்"},{"en":"Pre-tasseling","pct_n":25,"ta":"கதிர் வரும் முன்"}]},{"guide_en":"Groundnut fixes its own nitrogen, so keep nitrogen low. Phosphorus and gypsum at flowering improve pod filling.","guide_ta":"நிலக்கடலை தானே நைட்ரஜனை நிலைநிறுத்தும், எனவே நைட்ரஜன் குறைவாக இடவும். பூக்கும் பருவத்தில் ஜிப்சம் காய் நிரம்ப உதவும்.","id":"groundnut","name_en":"Groundnut","name_ta":"நிலக்கடலை","npk_kg_per_acre":{"k":18,"n":10,"p":16},"splits":[{"en":"Basal (at sowing)","pct_n":100,"ta":"அடியுரம்"}]},{"guide_en":"Split nitrogen into 3 doses up to boll formation. Excess nitrogen causes vegetative growth and delays boll opening.","guide_ta":"காய் உருவாகும் வரை நைட்ரஜனை 3 பிரிவுகளாக இடவும். அதிக நைட்ரஜன் இலை வளர்ச்சியை அதிகரித்து காய் வெடிப்பதை தாமதப்படுத்தும்.","id":"cotton","name_en":"Cotton","name_ta":"பருத்தி","npk_kg_per_acre":{"k":24,"n":48,"p":24},"splits":[{"en":"Basal","pct_n":25,"ta":"அடியுரம்"},{"en":"Square formation","pct_n":40,"ta":"மொட்டு உருவாகும் பருவம்"},{"en":"Boll formation","pct_n":35,"ta":"காய் உருவாகும் பருவம்"}]},{"guide_en":"Banana is a heavy potash feeder. Split fertilizer into monthly doses and irrigate after application.","guide_ta":"வாழைக்கு பொட்டாஷ் அதிகம் தேவை. உரத்தை மாதாந்திர பிரிவுகளாக இட்டு நீர் பாய்ச்சவும்.","id":"banana","name_en":"Banana","name_ta":"வாழை","npk_kg_per_acre":{"k":120,"n":80,"p":40},"splits":[{"en":"Month 2","pct_n":25,"ta":"2-ஆம் மாதம்"},{"en":"Month 4","pct_n":35,"ta":"4-ஆம் மாதம்"},{"en":"Month 6","pct_n":40,"ta":"6-ஆம் மாதம்"}]},{"guide_en":"Apply basal dose before transplanting. Top-dress nitrogen and potash at flowering and fruit set for better fruit size.","guide_ta":"நடவுக்கு முன் அடியுரம் இடவும். பூக்கும் மற்றும் காய் பிடிக்கும் பருவத்தில் மேலுரம் இடவும்.","id":"tomato","name_en":"Tomato","name_ta":"தக்காளி","npk_kg_per_acre":{"k":24,"n":60,"p":40},"splits":[{"en":"Basal","pct_n":40,"ta":"அடியுரம்"},{"en":"Flowering","pct_n":30,"ta":"பூக்கும் பருவம்"},{"en":"Fruit set","pct_n":30,"ta":"காய் பிடிக்கும் பருவம்"}]}];
+
+      var LEADS = [{"company":"FreshKart Logistics","name":"Priya Nair","role":"VP Operations","signals":"Posted about warehouse delays and rising delivery costs. Company announced expansion to 3 new cities this quarter. Hiring 40 warehouse staff urgently."},{"company":"MediServe Clinics","name":"Arun Kumar","role":"Head of Growth","signals":"Earnings call mentioned patient acquisition cost is climbing. Launched a new telemedicine product last month. Team is evaluating marketing automation tools."},{"company":"BuildRight Constructions","name":"Vikram Shah","role":"Procurement Manager","signals":"Complained about supplier delays and material cost overruns on two projects. Budget approved for vendor management software this financial year."},{"company":"EduSpark Learning","name":"Divya Menon","role":"Founder","signals":"Student enrolment growth slowed after a competitor launched. Planning a rebrand and new course categories. Looking for partnerships with colleges."}];
+
+      var LABELED = [{"intent":"expansion","text":"We are expanding to new cities and scaling operations fast"},{"intent":"expansion","text":"Opening two new branches and growing the team this year"},{"intent":"cost_pressure","text":"Rising costs are hurting our margins badly"},{"intent":"cost_pressure","text":"Delivery costs keep climbing every quarter"},{"intent":"hiring","text":"Urgently hiring warehouse staff and drivers"},{"intent":"hiring","text":"We have many open positions and need candidates quickly"},{"intent":"product_launch","text":"Launched a new product last month and need users"},{"intent":"product_launch","text":"Our new app release is live, planning the launch campaign"},{"intent":"vendor_evaluation","text":"Evaluating vendors for marketing automation software"},{"intent":"vendor_evaluation","text":"Comparing tools and shortlisting suppliers this month"},{"intent":"competition","text":"A competitor launched and our growth slowed"},{"intent":"competition","text":"Losing market share to a new rival in our segment"}];
+
+      /* ==================== TABS ==================== */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      function selectTab(name, focusPanel) {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false"); });
+        ["niyati", "agri", "b2b"].forEach(function (n) {
+          $("panel-" + n).classList.toggle("active", n === name);
+        });
+        if (focusPanel) { window.scrollTo({ top: 0, behavior: "smooth" }); }
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab"), false); });
+      });
+
+      /* ==================== NIYATI AI ==================== */
+      var STOPWORDS = {};
+      ["the","a","an","is","are","for","of","to","in","and","or","i","me","my","what","which","how","can","do","does","get","scheme","schemes","government","india","indian"]
+        .forEach(function (w) { STOPWORDS[w] = true; });
+
+      function detectLanguage(text) { return /[\u0B80-\u0BFF]/.test(text) ? "ta" : "en"; }
+
+      function checkRules(profile, rules) {
+        var matched = [], blocked = [];
+        if ("min_age" in rules) {
+          if ((profile.age || 0) >= rules.min_age) matched.push("age " + profile.age + " meets minimum " + rules.min_age);
+          else blocked.push("needs age " + rules.min_age + "+");
+        }
+        if ("max_age" in rules) {
+          if ((profile.age == null ? 999 : profile.age) <= rules.max_age) matched.push("age " + profile.age + " within maximum " + rules.max_age);
+          else blocked.push("only up to age " + rules.max_age);
+        }
+        if ("max_income" in rules) {
+          if ((profile.income || 0) <= rules.max_income) matched.push("income within Rs. " + inr(rules.max_income));
+          else blocked.push("income above Rs. " + inr(rules.max_income));
+        }
+        if ("occupation" in rules) {
+          if (rules.occupation.indexOf(profile.occupation) >= 0) matched.push("occupation: " + profile.occupation);
+          else blocked.push("occupation: " + rules.occupation.join("/"));
+        }
+        if ("gender" in rules) {
+          if (rules.gender.indexOf(profile.gender) >= 0) matched.push("for " + profile.gender + " applicants");
+          else blocked.push("for " + rules.gender.join("/") + " applicants");
+        }
+        if (rules.requires_land) {
+          if (profile.has_land) matched.push("land-holding family");
+          else blocked.push("needs agricultural land");
+        }
+        if (rules.requires_rural) {
+          if (profile.rural) matched.push("rural household");
+          else blocked.push("rural households only");
+        }
+        if (rules.requires_girl_child_under_10) {
+          if (profile.girl_child_under_10) matched.push("girl child below 10");
+          else blocked.push("needs a girl child below 10");
+        }
+        return { matched: matched, blocked: blocked };
+      }
+
+      function matchSchemes(profile) {
+        var results = [];
+        SCHEMES.forEach(function (s) {
+          var r = checkRules(profile, s.rules);
+          if (r.blocked.length) return;
+          results.push({ name: s.name, category: s.category, benefit: s.benefit,
+            documents: s.documents, source: s.source, why: r.matched, score: r.matched.length });
+        });
+        results.sort(function (a, b) { return b.score - a.score; });
+        return results;
+      }
+
+      function tokens(text) {
+        var raw = String(text).toLowerCase().match(/[a-z0-9]+/g) || [];
+        return raw.filter(function (t) { return !STOPWORDS[t] && t.length > 2; });
+      }
+
+      var schemeIndex = (function () {
+        var docs = SCHEMES.map(function (s) {
+          return tokens(s.name + " " + s.category + " " + s.description + " " + s.benefit);
+        });
+        var df = {};
+        docs.forEach(function (doc) {
+          var seen = {};
+          doc.forEach(function (t) { seen[t] = true; });
+          Object.keys(seen).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+        });
+        var n = docs.length, idf = {};
+        Object.keys(df).forEach(function (t) { idf[t] = Math.log((n + 1) / (df[t] + 1)) + 1; });
+        function vector(toks) {
+          var counts = {};
+          toks.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+          var vec = {}, norm = 0;
+          Object.keys(counts).forEach(function (t) {
+            var v = (1 + Math.log(counts[t])) * (idf[t] != null ? idf[t] : 1.0);
+            vec[t] = v; norm += v * v;
+          });
+          norm = Math.sqrt(norm) || 1.0;
+          Object.keys(vec).forEach(function (t) { vec[t] = vec[t] / norm; });
+          return vec;
+        }
+        var vectors = docs.map(vector);
+        return {
+          search: function (query, topK) {
+            var qv = vector(tokens(query));
+            var scored = SCHEMES.map(function (s, i) {
+              var score = 0;
+              Object.keys(vectors[i]).forEach(function (t) { if (qv[t]) score += qv[t] * vectors[i][t]; });
+              return { scheme: s, score: Math.round(score * 10000) / 10000 };
+            });
+            scored.sort(function (a, b) { return b.score - a.score; });
+            return scored.slice(0, topK || 3);
+          }
+        };
+      })();
+
+      function answerQuestion(question) {
+        var threshold = 0.08;
+        var hits = schemeIndex.search(question, 3).filter(function (h) { return h.score >= threshold; });
+        var language = detectLanguage(question);
+        if (!hits.length) {
+          return { language: language, found: false,
+            answer: "I could not find a matching scheme in my dataset. Please check the official portal myscheme.gov.in.",
+            citations: [{ name: "myScheme portal", source: "https://www.myscheme.gov.in/" }], confidence: 0 };
+        }
+        var best = hits[0].scheme;
+        return { language: language, found: true,
+          answer: best.name + ": " + best.description + " Benefit: " + best.benefit,
+          citations: [{ name: best.name, source: best.source }],
+          alsoMatched: hits.slice(1).map(function (h) { return { name: h.scheme.name, source: h.scheme.source }; }),
+          confidence: hits[0].score };
+      }
+
+      function renderMatches() {
+        var profile = {
+          age: Number($("n-age").value), income: Number($("n-income").value),
+          occupation: $("n-occupation").value, gender: $("n-gender").value,
+          has_land: $("n-land").checked, rural: $("n-rural").checked,
+          girl_child_under_10: $("n-girl").checked
+        };
+        var matches = matchSchemes(profile);
+        var box = $("n-matches");
+        if (!matches.length) {
+          box.innerHTML = '<div class="empty">No schemes matched this profile in the demo dataset. Try a different occupation, income or the family flags above.</div>';
+          return;
+        }
+        var html = '<p class="count-line">' + matches.length + ' scheme' + (matches.length === 1 ? "" : "s") + ' matched <span>— ranked by how many rules matched</span></p>';
+        html += matches.map(function (m) {
+          return '<article class="scheme">' +
+            '<span class="cat cat-sky">' + esc(m.category) + '</span>' +
+            '<h4>' + esc(m.name) + '</h4>' +
+            '<p>' + esc(m.benefit) + '</p>' +
+            (m.why.length ? '<p class="why"><b>Why you match:</b> ' + esc(m.why.join("; ")) + '</p>' : '') +
+            '<p class="docs">Documents: ' + esc(m.documents.join(", ")) + '</p>' +
+            '<a href="' + esc(m.source) + '" target="_blank" rel="noopener">Official portal ↗</a>' +
+            '</article>';
+        }).join("");
+        box.innerHTML = html;
+      }
+
+      function renderAnswer() {
+        var q = $("n-question").value.trim();
+        var box = $("n-answer");
+        if (!q) { box.innerHTML = '<div class="empty">Type a question above, or tap one of the examples.</div>'; return; }
+        var r = answerQuestion(q);
+        var cites = r.citations.map(function (c) {
+          return '<a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + esc(c.name) + ' ↗</a>';
+        }).join(" · ");
+        var also = "";
+        if (r.alsoMatched && r.alsoMatched.length) {
+          also = '<p class="docs">Also retrieved (weaker matches, not used for this answer): ' +
+            r.alsoMatched.map(function (c) {
+              return '<a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + esc(c.name) + ' ↗</a>';
+            }).join(" · ") + '</p>';
+        }
+        box.innerHTML = '<article class="scheme">' +
+          '<span class="cat cat-sky">' + (r.language === "ta" ? "Detected: Tamil" : "Detected: English") +
+          ' · Confidence ' + Math.round(r.confidence * 100) + '%</span>' +
+          '<p>' + esc(r.answer) + '</p>' +
+          '<p class="docs">Source: ' + cites + '</p>' + also + '</article>';
+      }
+
+      $("niyati-form").addEventListener("submit", function (e) { e.preventDefault(); renderMatches(); });
+      $("niyati-ask-form").addEventListener("submit", function (e) { e.preventDefault(); renderAnswer(); });
+      Array.prototype.forEach.call(document.querySelectorAll(".examples button"), function (b) {
+        b.addEventListener("click", function () { $("n-question").value = b.getAttribute("data-q"); renderAnswer(); });
+      });
+
+      /* ==================== AGRIBOOST ==================== */
+      var FERTILIZERS = {
+        urea: { n: 0.46, p: 0.0, k: 0.0, bag_kg: 45 },
+        dap:  { n: 0.18, p: 0.46, k: 0.0, bag_kg: 50 },
+        mop:  { n: 0.0, p: 0.0, k: 0.60, bag_kg: 50 }
+      };
+      var SOIL_ADJUSTMENT = { low: 1.25, medium: 1.0, high: 0.6 };
+
+      function fertilizerPlan(nNeed, pNeed, kNeed) {
+        var dapKg = pNeed > 0 ? pNeed / FERTILIZERS.dap.p : 0;
+        var nFromDap = dapKg * FERTILIZERS.dap.n;
+        var ureaKg = Math.max(0, nNeed - nFromDap) / FERTILIZERS.urea.n;
+        var mopKg = kNeed > 0 ? kNeed / FERTILIZERS.mop.k : 0;
+        var plan = {};
+        [["urea", ureaKg], ["dap", dapKg], ["mop", mopKg]].forEach(function (pair) {
+          plan[pair[0]] = { kg: round1(pair[1]),
+            bags: round2(pair[1] / FERTILIZERS[pair[0]].bag_kg), bag_kg: FERTILIZERS[pair[0]].bag_kg };
+        });
+        return plan;
+      }
+
+      function agriRecommend(cropId, area, soilN, soilP, soilK, soilType) {
+        var crop = null;
+        CROPS.forEach(function (c) { if (c.id === cropId) crop = c; });
+        if (!crop) return null;
+        var base = crop.npk_kg_per_acre;
+        var needs = {
+          n: base.n * SOIL_ADJUSTMENT[soilN] * area,
+          p: base.p * SOIL_ADJUSTMENT[soilP] * area,
+          k: base.k * SOIL_ADJUSTMENT[soilK] * area
+        };
+        var plan = fertilizerPlan(needs.n, needs.p, needs.k);
+        var schedule = crop.splits.map(function (split, i) {
+          return { stage_en: split.en, stage_ta: split.ta,
+            urea_kg: round1(plan.urea.kg * split.pct_n / 100),
+            note_en: i === 0 ? "Apply full DAP + MOP as basal dose" : "Top-dressing" };
+        });
+        var warnings = [];
+        if (soilN === "high") warnings.push("Soil nitrogen is already high - reduced urea dose. Excess urea wastes money and harms yield.");
+        if (soilType === "sandy") warnings.push("Sandy soil loses nutrients quickly - prefer smaller, more frequent split doses.");
+        return { crop: crop, area: area,
+          needs: { n: round1(needs.n), p: round1(needs.p), k: round1(needs.k) },
+          plan: plan, schedule: schedule, warnings: warnings };
+      }
+
+      function renderAgri() {
+        var area = Number($("a-area").value);
+        var box = $("a-result");
+        if (!(area > 0)) { box.innerHTML = '<div class="empty">Area must be a positive number of acres.</div>'; return; }
+        var r = agriRecommend($("a-crop").value, area, $("a-n").value, $("a-p").value, $("a-k").value, $("a-soiltype").value);
+        if (!r) { box.innerHTML = '<div class="empty">Unknown crop selected.</div>'; return; }
+        var fertRows = [["Urea", r.plan.urea], ["DAP", r.plan.dap], ["MOP", r.plan.mop]].map(function (row) {
+          return '<tr><td><b>' + row[0] + '</b></td><td>' + row[1].kg + ' kg</td><td>' + row[1].bags + ' bags × ' + row[1].bag_kg + ' kg</td></tr>';
+        }).join("");
+        var schedRows = r.schedule.map(function (s) {
+          return '<tr><td><b>' + esc(s.stage_en) + '</b><br /><span class="docs">' + esc(s.stage_ta) + '</span></td><td>' + s.urea_kg + ' kg urea</td><td class="docs">' + esc(s.note_en) + '</td></tr>';
+        }).join("");
+        var warns = r.warnings.map(function (w) { return '<div class="warn">⚠ ' + esc(w) + '</div>'; }).join("");
+        box.innerHTML = '<article class="scheme">' +
+          '<span class="cat cat-green">' + esc(r.crop.name_en) + ' · ' + esc(r.crop.name_ta) + '</span>' +
+          '<h4>Recommendation for ' + r.area + ' acre' + (r.area === 1 ? "" : "s") + '</h4>' +
+          '<div class="nutri">' +
+            '<div><div class="v">' + r.needs.n + ' kg</div><div class="k">Nitrogen (N)</div></div>' +
+            '<div><div class="v">' + r.needs.p + ' kg</div><div class="k">Phosphorus (P)</div></div>' +
+            '<div><div class="v">' + r.needs.k + ' kg</div><div class="k">Potash (K)</div></div>' +
+          '</div>' +
+          '<table class="plan"><tr><th>Fertilizer</th><th>Quantity</th><th>Bags to buy</th></tr>' + fertRows + '</table>' +
+          '<p style="margin-top:12px;"><b>Application schedule</b> <span class="docs">(urea split by stage; DAP + MOP go fully as basal)</span></p>' +
+          '<table class="plan"><tr><th>Stage</th><th>Urea</th><th>Note</th></tr>' + schedRows + '</table>' +
+          warns +
+          '<p style="margin-top:12px;">' + esc(r.crop.guide_en) + '</p>' +
+          '<p class="guide-ta">' + esc(r.crop.guide_ta) + '</p>' +
+          '</article>';
+      }
+
+      $("a-crop").innerHTML = CROPS.map(function (c) {
+        return '<option value="' + esc(c.id) + '">' + esc(c.name_en) + ' (' + esc(c.name_ta) + ')</option>';
+      }).join("");
+      $("agri-form").addEventListener("submit", function (e) { e.preventDefault(); renderAgri(); });
+
+      /* ==================== B2B LEAD INTELLIGENCE ENGINE ==================== */
+      var INTENTS = {
+        "expansion": ["expand","expansion","new cities","new branch","scaling","grow","growth","new markets"],
+        "cost_pressure": ["cost","costs","climbing","rising","margins","expensive","overrun","budget"],
+        "hiring": ["hiring","open positions","candidates","recruit","staff","team is growing"],
+        "product_launch": ["launch","launched","new product","release","go-live","rollout"],
+        "vendor_evaluation": ["evaluating","comparing tools","shortlist","vendors","suppliers","rfp","demo"],
+        "competition": ["competitor","rival","market share","losing","competition"],
+        "delays": ["delay","delays","late","bottleneck","slow"],
+        "partnership": ["partnership","partner","collaborat","alliance"]
+      };
+      var PAIN_PATTERNS = [
+        [/([\w ]*?delays?[\w ]*)/, "operational delays"],
+        [/([\w ]*?costs? (?:are |is )?(?:climbing|rising|increasing)[\w ]*)/, "rising costs"],
+        [/([\w ]*?cost overruns?[\w ]*)/, "cost overruns"],
+        [/([\w ]*?growth slowed[\w ]*)/, "slowing growth"],
+        [/([\w ]*?acquisition cost[\w ]*)/, "customer acquisition cost"],
+        [/([\w ]*?supplier delays?[\w ]*)/, "supplier delays"]
+      ];
+      var URGENCY_SIGNALS = {
+        "urgent": 0.35, "urgently": 0.35, "immediately": 0.35,
+        "this quarter": 0.25, "this month": 0.25, "budget approved": 0.3,
+        "evaluating": 0.2, "shortlist": 0.2, "hiring": 0.15,
+        "announced": 0.1, "planning": 0.05
+      };
+
+      function detectIntents(text) {
+        var lowered = String(text).toLowerCase(), results = [];
+        Object.keys(INTENTS).forEach(function (intent) {
+          var hits = INTENTS[intent].filter(function (kw) { return lowered.indexOf(kw) >= 0; });
+          if (hits.length) results.push({ intent: intent,
+            score: round2(Math.min(1.0, 0.4 + 0.2 * hits.length)), evidence: hits });
+        });
+        results.sort(function (a, b) { return b.score - a.score; });
+        return results;
+      }
+
+      function extractPainPoints(text) {
+        var lowered = String(text).toLowerCase(), pains = [], seen = {};
+        PAIN_PATTERNS.forEach(function (pair) {
+          var m = lowered.match(pair[0]);
+          if (m && !seen[pair[1]]) { seen[pair[1]] = true; pains.push({ pain: pair[1], evidence: m[1].trim() }); }
+        });
+        return pains;
+      }
+
+      function urgencyScore(text) {
+        var lowered = String(text).toLowerCase(), hits = [], total = 0;
+        Object.keys(URGENCY_SIGNALS).forEach(function (sig) {
+          if (lowered.indexOf(sig) >= 0) { hits.push(sig); total += URGENCY_SIGNALS[sig]; }
+        });
+        var score = round2(Math.min(1.0, total));
+        return { score: score, level: score >= 0.5 ? "high" : score >= 0.25 ? "medium" : "low", signals: hits };
+      }
+
+      function generateOutreach(lead, analysis) {
+        var firstName = (lead.name || "there").split(" ")[0];
+        var company = lead.company || "your company";
+        var hooks = [];
+        if (analysis.pain_points.length) {
+          hooks.push("Noticed " + company + " is dealing with " + analysis.pain_points[0].pain +
+            " — teams we work with usually feel that first in response times and margins.");
+        }
+        var topIntent = analysis.intents.length ? analysis.intents[0].intent : null;
+        var intentLines = {
+          "expansion": "With " + company + " expanding, the outreach volume usually grows faster than the team can personalise.",
+          "hiring": "Saw " + company + " is hiring — new joiners ramp faster when prospect research is already done for them.",
+          "product_launch": "Congrats on the launch at " + company + " — the first 90 days decide whether it gets pipeline.",
+          "vendor_evaluation": "Since " + company + " is evaluating tools right now, a side-by-side on reply rate is the fairest test.",
+          "competition": "In a segment getting more competitive, generic outreach is the first thing prospects ignore.",
+          "cost_pressure": "When costs climb, every sales hour spent on manual research hurts twice."
+        };
+        if (topIntent && intentLines[topIntent]) hooks.push(intentLines[topIntent]);
+        if (!hooks.length) hooks.push("Been following " + company + "'s work and thought this might be relevant to your team.");
+        return "Subject: Quick idea for " + company + "\n\nHi " + firstName + ",\n\n" + hooks.join(" ") +
+          "\n\nWe help B2B teams turn public prospect signals into personalised outreach automatically — no template blasts. " +
+          "Open to a 15-minute look at how it would work for " + company + "?\n\nBest regards";
+      }
+
+      function analyseLead(lead) {
+        var analysis = { intents: detectIntents(lead.signals || ""),
+          pain_points: extractPainPoints(lead.signals || ""), urgency: urgencyScore(lead.signals || "") };
+        analysis.outreach_draft = generateOutreach(lead, analysis);
+        return analysis;
+      }
+
+      var lastDraft = "";
+      function renderB2B() {
+        var lead = { name: $("b-name").value, company: $("b-company").value,
+          role: $("b-role").value, signals: $("b-signals").value };
+        var r = analyseLead(lead);
+        lastDraft = r.outreach_draft;
+        var intentChips = r.intents.length ? r.intents.map(function (i) {
+          return '<span class="chip">' + esc(i.intent.replace(/_/g, " ")) + ' <em>' + i.score.toFixed(2) + '</em></span>';
+        }).join("") : '<span class="docs">none detected</span>';
+        var painChips = r.pain_points.length ? r.pain_points.map(function (p) {
+          return '<span class="chip">' + esc(p.pain) + '</span>';
+        }).join("") : '<span class="docs">none detected</span>';
+        var evLine = r.intents.length ? '<p class="docs">Evidence: ' +
+          esc(r.intents.map(function (i) { return i.intent + " ← " + i.evidence.join(", "); }).join(" · ")) + '</p>' : "";
+        $("b-result").innerHTML = '<article class="scheme">' +
+          '<span class="cat cat-amber">Analysis · ' + esc(lead.company || "lead") + '</span>' +
+          '<p style="margin-bottom:4px;"><b>Intents detected</b></p><div class="chips">' + intentChips + '</div>' + evLine +
+          '<p style="margin-bottom:4px;"><b>Pain points</b></p><div class="chips">' + painChips + '</div>' +
+          '<p><b>Urgency:</b> <span class="urg urg-' + r.urgency.level + '">' + r.urgency.level + ' · ' + r.urgency.score.toFixed(2) + '</span></p>' +
+          '<p class="docs">Urgency signals: ' + esc(r.urgency.signals.join(", ") || "none") + '</p>' +
+          '<p style="margin-top:12px;"><b>Outreach draft</b> <span class="docs">— every hook traces to a signal above</span></p>' +
+          '<pre class="draft" id="b-draft"></pre>' +
+          '<button type="button" class="btn btn-ghost" id="b-copy">Copy draft</button>' +
+          '</article>';
+        $("b-draft").textContent = lastDraft;
+        $("b-copy").addEventListener("click", function () {
+          var btn = this;
+          function done() { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy draft"; }, 1800); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastDraft).then(done, function () { fallbackCopy(); done(); });
+          } else { fallbackCopy(); done(); }
+          function fallbackCopy() {
+            var ta = document.createElement("textarea");
+            ta.value = lastDraft; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      function loadLead(i, run) {
+        var lead = LEADS[i];
+        $("b-name").value = lead.name; $("b-company").value = lead.company;
+        $("b-role").value = lead.role; $("b-signals").value = lead.signals;
+        Array.prototype.forEach.call(document.querySelectorAll("#b-samples button"), function (b, j) {
+          b.setAttribute("aria-pressed", j === i ? "true" : "false");
+        });
+        if (run) renderB2B();
+      }
+
+      $("b-samples").innerHTML = LEADS.map(function (lead, i) {
+        return '<button type="button" data-i="' + i + '" aria-pressed="false"><b>' + esc(lead.name) + '</b> — ' + esc(lead.company) +
+          '<span>' + esc(lead.role) + '</span></button>';
+      }).join("");
+      Array.prototype.forEach.call(document.querySelectorAll("#b-samples button"), function (b) {
+        b.addEventListener("click", function () {
+          loadLead(Number(b.getAttribute("data-i")), true);
+          $("b-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+      $("b2b-form").addEventListener("submit", function (e) { e.preventDefault(); renderB2B(); });
+
+      /* Intent accuracy on the labeled demo set (same check the Python tests run) */
+      (function () {
+        var correct = 0;
+        LABELED.forEach(function (row) {
+          var predicted = detectIntents(row.text);
+          if (predicted.length && predicted[0].intent === row.intent) correct++;
+        });
+        $("b-eval").textContent = "Live check in this page: intent detection scored " + correct + "/" + LABELED.length +
+          " (" + Math.round(correct / LABELED.length * 100) + "%) on the labeled demo set — the same evaluation the Python version runs.";
+      })();
+
+      /* ==================== INITIAL RUNS ==================== */
+      renderMatches();
+      $("n-question").value = "pension after 60";
+      renderAnswer();
+      renderAgri();
+      loadLead(0, true);
+    </script>
+  </body>
+</html>
